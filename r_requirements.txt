@@ -1,0 +1,8 @@
+# Pinned R environment for peer spatial transcriptomics / PDE baselines
+# R version: 4.3.3
+R==4.3.3
+fdaPDE==1.1.26
+Tessera==0.1.13
+# Note: BayesSpace was tested under R 4.3.3 / Bioconductor 3.18 but could not be installed
+# because dependency `rsvd` was unavailable for that Bioconductor release.
+

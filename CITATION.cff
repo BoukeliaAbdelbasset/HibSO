@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "HiBSO: Geometry-Conditioned Statistical Inference of Spatial Interfaces on Irregular Biological Domains"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Abdelbasset
+    family-names: Boukelia
+    email: a.boukelia@crbt.dz
+    orcid: "https://orcid.org/0000-0003-1827-212X"
+    affiliation: "Division de Biotechnologie Industrielle, Plateforme Bio-informatique et Bio-statistique (BIBS P), Centre de Recherche en Biotechnologie (CRBt), Ali Mendjeli, Constantine, Algeria"
+  - given-names: Rabah
+    family-names: Lebsir
+    email: rabah.lebsir@univ-guelma.dz
+    orcid: "https://orcid.org/0000-0002-4418-1814"
+    affiliation: "Université 8 Mai 1945 Guelma, Guelma, Algeria"
+repository-code: "https://github.com/BoukeliaAbdelbasset/HiBSO"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-22"
+keywords:
+  - spatial-transcriptomics
+  - irregular-domains
+  - broken-splines
+  - spatial-statistics
+  - gaussian-process-null
+  - karush-kuhn-tucker
+  - computational-pathology
+

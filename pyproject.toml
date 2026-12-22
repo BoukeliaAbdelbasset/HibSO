@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hibso"
+version = "1.0.0"
+description = "Hierarchical Broken-Spline Operator (HiBSO) for geometry-conditioned spatial interface inference on irregular biological domains with cavities"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Abdelbasset Boukelia", email = "a.boukelia@crbt.dz" },
+  { name = "Rabah Lebsir", email = "rabah.lebsir@univ-guelma.dz" }
+]
+dependencies = [
+  "numpy>=1.26,<3.0",
+  "scipy>=1.11",
+  "pandas>=2.1",
+  "scikit-learn>=1.3",
+  "matplotlib>=3.8",
+  "shapely>=2.0",
+  "triangle>=20230923",
+  "anndata>=0.10",
+  "scanpy>=1.10",
+  "pyyaml>=6.0",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+baselines = [
+  "torch==2.5.1",
+  "POT==0.9.7.post1",
+]
+
+[project.urls]
+Repository = "https://github.com/BoukeliaAbdelbasset/HiBSO"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hibso*"]
+
