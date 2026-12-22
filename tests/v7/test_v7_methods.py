@@ -138,3 +138,36 @@ def test_btb_caching_exact_equivalence_and_applicability_and_refit() -> None:
     assert res.statistical_evidence["p_cluster_global_fwer"] >= 1.0 / 20.0
     assert "raw_J0" in res.descriptive_evidence
     assert res.stability_evidence is None
+
+
+def test_refit_bootstrap_no_double_noise_scale(monkeypatch) -> None:
+    """Regression test: surrogate fits under cfg.noise_scale=True MUST NOT double-scale alpha0_eff."""
+    ext = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
+    h1 = [(0.35, 0.35), (0.65, 0.35), (0.65, 0.65), (0.35, 0.65)]
+    mesh = triangulate_domain(Domain([Polygon(ext, [h1])]), max_area=1.0 / 80.0, min_angle=25.0)
+    rng = np.random.default_rng(21)
+    pts = []
+    while sum(len(x) for x in pts) < 160:
+        c = rng.uniform(0.02, 0.98, size=(500, 2))
+        pts.append(c[mesh.domain.contains(c)])
+    X = np.vstack(pts)[:160]
+    Y = (0.3 * np.sin(2.0 * np.pi * X[:, 0]) + rng.normal(0.0, 0.08, len(X)))[:, None]
+
+    cfg = HiBSOL1Config(degree=1, lam_grad=3e-3, lam_bend=0.0, alpha0=0.06, alpha1=0.0, noise_scale=True, max_iter=10)
+    fit_obs = HiBSOL1Model(mesh, cfg).fit(X, Y)
+    expected_a0 = fit_obs.alpha0_eff.copy()
+
+    seen_surr_a0 = []
+    orig_fit = HiBSOL1Model.fit
+
+    def _spy_fit(self, *args, **kwargs):
+        out = orig_fit(self, *args, **kwargs)
+        if kwargs.get("alpha0_edge") is not None:
+            seen_surr_a0.append(out.alpha0_eff.copy())
+        return out
+
+    monkeypatch.setattr(HiBSOL1Model, "fit", _spy_fit)
+    run_refit_parametric_bootstrap(mesh, X, Y, cfg, B=5, seed=5, refit_null=False, plotting_pos="hazen")
+    assert len(seen_surr_a0) == 5
+    for a0_s in seen_surr_a0:
+        assert np.allclose(a0_s, expected_a0, rtol=0.0, atol=1e-12), "Surrogate alpha0_eff was double-scaled!"

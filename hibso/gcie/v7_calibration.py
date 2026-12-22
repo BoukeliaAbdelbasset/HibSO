@@ -111,6 +111,12 @@ def run_refit_parametric_bootstrap(
     null_obs = fit_aniso_gp_null(X, Y2, seed=seed)
     app_diag = compute_applicability_diagnostics(X, Y2, null_obs)
 
+    # Freeze regularization operator identically between observed & surrogate fits:
+    # disable noise_scale on surrogate model so alpha0_eff/alpha1_eff are never double-scaled!
+    cfg_surr = HiBSOL1Config(**cfg.to_dict())
+    cfg_surr.noise_scale = False
+    model_surr = HiBSOL1Model(mesh, cfg_surr, ops=fit_obs.ops)
+
     # Generate B parametric-bootstrap null replicates; optionally refit nuisance scale per replicate
     ne = len(J_obs)
     J_null = np.empty((B, ne), dtype=np.float64)
@@ -123,7 +129,7 @@ def run_refit_parametric_bootstrap(
             refit_aspects[b] = ns_b.aspect
             if studentize_by_refit:
                 refit_scales[b] = max(ns_b.sigma_knn_obs, 1e-6)
-        fit_b = model.fit(
+        fit_b = model_surr.fit(
             X, Ys, B_train=B_train, BtB=BtB,
             alpha0_edge=fit_obs.alpha0_eff, alpha1_edge=fit_obs.alpha1_eff,
         )
