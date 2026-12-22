@@ -60,6 +60,62 @@ class AnisoGPNullModel:
     aspect: float
     sigma_knn_obs: float
     additive_het: bool = False
+    nu_hat: float = float("inf")
+    v8_robust: bool = False
+
+
+def _estimate_student_t_df(residuals: np.ndarray) -> float:
+    """Fast MLE/moment estimator of Student-t tail df nu on standardized residual matrix."""
+    from scipy.stats import t as student_t
+    z = np.asarray(residuals, dtype=np.float64).ravel()
+    z = z[np.isfinite(z)]
+    if len(z) < 40:
+        return float("inf")
+    z = (z - float(np.median(z))) / max(float(1.482602218505602 * np.median(np.abs(z - np.median(z)))), 1e-6)
+    # Trim extreme >10 sigma single-point outliers from step boundaries only
+    z_fit = z[np.abs(z) <= 10.0]
+    if len(z_fit) < 40:
+        return float("inf")
+    try:
+        df, _, _ = student_t.fit(z_fit, floc=0.0)
+        return float(np.clip(df, 2.2, 60.0))
+    except Exception:
+        return float("inf")
+
+
+def _robust_lag_semivariogram_scale(X: np.ndarray, R: np.ndarray, seed: int = 0, n_lags: int = 7) -> tuple[np.ndarray, np.ndarray]:
+    """Compute trimmed/MAD-based robust semivariogram (Q_Nh-style) across n_lags in [0.02, 0.30].
+
+    Trims the top 10% largest standardized squared differences per lag so sharp 1D step boundaries
+    cannot bias smooth correlation-length matching!
+    """
+    N = len(X)
+    rng = np.random.default_rng(seed)
+    m_pairs = min(4000, max(1500, N * 10))
+    p = rng.integers(0, N, size=(m_pairs, 2))
+    p = p[p[:, 0] != p[:, 1]]
+    dist = np.linalg.norm(X[p[:, 1]] - X[p[:, 0]], axis=1)
+    edges = np.linspace(0.02, 0.30, n_lags + 1)
+    sd = np.maximum(np.std(R, axis=0, keepdims=True), 1e-12)
+    Rn = (R - np.mean(R, axis=0, keepdims=True)) / sd
+    diff = np.sqrt(np.mean((Rn[p[:, 1]] - Rn[p[:, 0]]) ** 2, axis=1))
+    # Rousseeuw-Croux-style scale factor for |diff| ~ sqrt(2*gamma) * |N(0,1)| -> MAD / 0.6745 -> gamma = 0.5 * s^2
+    lags, gammas = [], []
+    for i in range(n_lags):
+        m = (dist >= edges[i]) & (dist < edges[i + 1])
+        if int(m.sum()) < 25:
+            continue
+        dv = diff[m]
+        # Trim top 10% step-crossing pairs
+        cap = float(np.quantile(dv, 0.90))
+        dv_t = dv[dv <= cap]
+        if len(dv_t) < 15:
+            continue
+        # Robust scale: median absolute diff * 1.4826 (for zero-mean normal diff, 0.6745 quantile)
+        s_rob = 1.482602218505602 * float(np.median(dv_t))
+        lags.append(0.5 * (edges[i] + edges[i + 1]))
+        gammas.append(0.5 * s_rob * s_rob)
+    return np.asarray(lags, dtype=np.float64), np.asarray(gammas, dtype=np.float64)
 
 
 def fit_aniso_gp_null(
@@ -76,6 +132,7 @@ def fit_aniso_gp_null(
     het_lin_r2: float = 0.30,
     het_nug_frac: float = 0.15,
     trim_pct: float = 85.0,
+    v8_robust: bool = False,
 ) -> AnisoGPNullModel:
     """Fit O(N) anisotropic gradient-tensor RFF-GP + empirical-residual nugget null."""
     X = np.asarray(X, dtype=np.float64)
@@ -304,6 +361,25 @@ def fit_aniso_gp_null(
     e_std = np.maximum(np.std(e_keep, axis=0, keepdims=True), 1e-6)
     nug_pool = (e_keep - np.mean(e_keep, axis=0, keepdims=True)) / e_std
 
+    # V8 Task 2.2: Estimate Student-t tail df nu_hat & flat-region empirical-Bayes nugget floor
+    nu_hat = float("inf")
+    if v8_robust:
+        nu_hat = _estimate_student_t_df(e_w[keep])
+        # Flat-region (bottom 50% gradient) empirical-Bayes nugget variance prevents
+        # extreme-SNR steps (flat plateaus!) from collapsing nugget_frac to 0.0
+        flat_m = gnorm <= np.percentile(gnorm, 50.0)
+        if int(flat_m.sum()) >= 20:
+            # Compute raw (unstandardized) local noise variance on flat regions only
+            e_raw_q = (Rw - np.linalg.solve(DTD_q, np.einsum("nki,nkg->nig", D_q, Rw[nb_q]))[:, 0, :]) * pred_fac
+            flat_var = float(np.mean((1.482602218505602 * np.median(np.abs(e_raw_q[flat_m]), axis=0)) ** 2))
+            tot_var = max(float(np.mean(np.var(Rw, axis=0))), 1e-12)
+            # Empirical-Bayes nugget fraction floor (preserves genuine sigma=0.03 step noise)
+            nug_eb = float(np.clip(flat_var / tot_var, 0.0, 0.96))
+            nug = max(nug, nug_eb)
+            # Also check robust median nugget when residuals are flat and non-zero
+            if nug < 0.005 and flat_var > 1e-5:
+                nug = float(np.clip(flat_var / tot_var, 0.005, 0.96))
+
     gk = g_phys[keep_grad].transpose(0, 2, 1).reshape(-1, 2)
     Sig_g = (gk.T @ gk) / max(len(gk), 1)
     evals, evecs = np.linalg.eigh(Sig_g)
@@ -317,9 +393,10 @@ def fit_aniso_gp_null(
     ly0 = l_base / np.sqrt(aspect)
 
     # 6. Exact 1D bisection calibrating scalar lengthscale multiplier on DETRENDED/WHITENED Rw
-    # (prevents strong affine trends from masking the residual's spatial lengthscale!)
+    # (V8 robust mode matches a 7-lag trimmed robust semivariogram to decouple step height from lengthscale!)
     sig_obs = _sigma_knn_mad(X, Y2, idx_knn)
     sig_obs_w = _sigma_knn_mad(X, Rw, idx_knn)
+    obs_lags, obs_gam = _robust_lag_semivariogram_scale(X, Rw, seed=seed) if v8_robust else (np.zeros(0), np.zeros(0))
     rng = np.random.default_rng(seed)
     c_th, s_th = np.cos(theta), np.sin(theta)
     u = c_th * X[:, 0] + s_th * X[:, 1]
@@ -351,7 +428,12 @@ def fit_aniso_gp_null(
             Z_gp = (Z_gp - np.mean(Z_gp, axis=0, keepdims=True)) / np.maximum(np.std(Z_gp, axis=0, keepdims=True), 1e-12)
             Z = sqrt_gp * Z_gp + (sqrt_nug * z_nug[p] if z_nug is not None else 0.0)
             R_s = Z @ L_gene.T
-            rats.append(_sigma_knn_mad(X, R_s, idx_knn) / max(sig_obs_w, 1e-12))
+            if v8_robust and len(obs_gam) >= 3:
+                _, sg_gam = _robust_lag_semivariogram_scale(X, R_s, seed=seed)
+                # Ratio of robust semivariogram height across short-to-mid lags (monotone decreasing in s!)
+                rats.append(float(np.median(sg_gam / np.maximum(obs_gam[:len(sg_gam)], 1e-6))))
+            else:
+                rats.append(_sigma_knn_mad(X, R_s, idx_knn) / max(sig_obs_w, 1e-12))
         return float(np.mean(rats))
 
     lo, hi = np.log(0.20), np.log(5.0)
@@ -386,6 +468,8 @@ def fit_aniso_gp_null(
         env_diag=env_diag,
         aspect=aspect,
         sigma_knn_obs=sig_obs,
+        nu_hat=nu_hat,
+        v8_robust=v8_robust,
     )
 
 
@@ -417,9 +501,16 @@ def generate_aniso_gp_surrogate(
 
     if model.nugget_frac > 0.0:
         Z_nug = model.nug_pool[rng.integers(0, len(model.nug_pool), size=N)]
+        # V8 Task 2.2: Student-t scale-mixture scaling when estimated tail df nu_hat < 15
+        if model.v8_robust and np.isfinite(model.nu_hat) and model.nu_hat < 15.0:
+            t_scale = float(np.sqrt(model.nu_hat / max(rng.chisquare(model.nu_hat), 1e-6)))
+            # Apply scale mixture to nugget innovation (preserving unit-variance expectation)
+            Z_nug = Z_nug * t_scale
         Z = np.sqrt(max(1.0 - model.nugget_frac, 0.0)) * Z_gp + np.sqrt(model.nugget_frac) * Z_nug
     else:
         Z = Z_gp
+        if model.v8_robust and np.isfinite(model.nu_hat) and model.nu_hat < 15.0:
+            Z = Z * float(np.sqrt(model.nu_hat / max(rng.chisquare(model.nu_hat), 1e-6)))
 
     R_sur = Z @ model.L_gene.T
     if model.sig_loc is not None:

@@ -70,6 +70,18 @@ class SPDFactor:
             raise ValueError(method)
         self.factor_seconds = time.perf_counter() - t0
 
+    def solve_fast(self, rhs: np.ndarray) -> np.ndarray:
+        """Solve A X = rhs using cached factorization without diagnostic residual matmul."""
+        r = np.atleast_2d(rhs.T).T if rhs.ndim == 1 else rhs
+        if self.method == "direct":
+            if self._chol is not None:
+                X = np.asarray(self._chol(r))
+            else:
+                X = self._lu.solve(np.asfortranarray(r, dtype=np.float64))
+            return X[:, 0] if rhs.ndim == 1 else X
+        X, _ = self.solve(rhs)
+        return X
+
     def solve(self, rhs: np.ndarray):
         t0 = time.perf_counter()
         r = np.atleast_2d(rhs.T).T if rhs.ndim == 1 else rhs

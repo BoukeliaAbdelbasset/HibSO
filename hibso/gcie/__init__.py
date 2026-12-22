@@ -10,7 +10,10 @@ from .v7_calibration import (
     CalibrationAwareInterfaceResult,
     compute_applicability_diagnostics,
     run_refit_parametric_bootstrap,
+    run_selective_adaptive_refit,
 )
+from .tfce_ebh import compute_mesh_tfce, ebh_reject, run_mesh_tfce_and_ebh
+from .conformal_abstain import ConformalAbstainer, compute_v8_gof_axes
 from .geometry_diagnostics import (
     audit_mechanical_correlation_stages,
     evaluate_cross_patient_geometry,
@@ -45,5 +48,11 @@ __all__ = [
     "CalibrationAwareInterfaceResult",
     "compute_applicability_diagnostics",
     "run_refit_parametric_bootstrap",
+    "run_selective_adaptive_refit",
+    "compute_mesh_tfce",
+    "ebh_reject",
+    "run_mesh_tfce_and_ebh",
+    "ConformalAbstainer",
+    "compute_v8_gof_axes",
 ]
 

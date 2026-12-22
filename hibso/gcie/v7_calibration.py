@@ -191,3 +191,39 @@ def run_refit_parametric_bootstrap(
         stability_evidence=None,
     )
 
+
+def run_selective_adaptive_refit(
+    mesh: Mesh,
+    X: np.ndarray,
+    Y: np.ndarray,
+    cfg: HiBSOL1Config,
+    seed: int = 0,
+    b_stage1: int = 199,
+    b_stage2: int = 499,
+    trigger_lo: float = 0.01,
+    trigger_hi: float = 0.15,
+    tau_z: float = 2.0,
+    plotting_pos: str = "hazen",
+) -> CalibrationAwareInterfaceResult:
+    """Two-stage selective adaptive refit screen (V8 Task 2.3).
+
+    Runs fast `fixed_hazen` (B=199) first; triggers `refit_hazen` (B=499) ONLY when
+    stage-1 p_cluster_global_fwer falls inside the borderline interval [trigger_lo, trigger_hi].
+    """
+    r1 = run_refit_parametric_bootstrap(
+        mesh, X, Y, cfg, B=b_stage1, seed=seed, tau_z=tau_z,
+        refit_null=False, plotting_pos=plotting_pos,
+    )
+    p1 = float(r1.statistical_evidence["p_cluster_global_fwer"])
+    if trigger_lo <= p1 <= trigger_hi:
+        r2 = run_refit_parametric_bootstrap(
+            mesh, X, Y, cfg, B=b_stage2, seed=seed + 50000, tau_z=tau_z,
+            refit_null=True, plotting_pos=plotting_pos,
+        )
+        r2.statistical_evidence["adaptive_triggered"] = True
+        r2.statistical_evidence["stage1_p_fwer"] = p1
+        return r2
+    r1.statistical_evidence["adaptive_triggered"] = False
+    r1.statistical_evidence["stage1_p_fwer"] = p1
+    return r1
+

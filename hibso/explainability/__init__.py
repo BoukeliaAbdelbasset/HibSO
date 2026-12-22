@@ -14,6 +14,7 @@ from .counterfactual_interface import (
 from .edge_evidence import HiBSOExplanation, compute_edge_evidence
 from .edge_stability import compute_interface_stability
 from .hard_constraint_solver import KKTSolution, fit_constrained_hibso_l1, solve_kkt_equality
+from .rao_score import RaoLMResult, compute_rao_lm_test
 from .interface_uncertainty import compute_separated_uncertainty
 from .matched_controls import generate_matched_control_regions
 from .region_counterfactual import evaluate_region_counterfactuals
@@ -84,6 +85,8 @@ __all__ = [
     "explain_model",
     "KKTSolution",
     "solve_kkt_equality",
+    "RaoLMResult",
+    "compute_rao_lm_test",
     "fit_constrained_hibso_l1",
     "evaluate_region_counterfactuals",
     "generate_matched_control_regions",
