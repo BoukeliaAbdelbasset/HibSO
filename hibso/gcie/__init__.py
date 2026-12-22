@@ -6,6 +6,11 @@ from .cluster_inference import (
     standardize_obs_and_loo,
 )
 from .empirical_null import compute_gcie_full
+from .v7_calibration import (
+    CalibrationAwareInterfaceResult,
+    compute_applicability_diagnostics,
+    run_refit_parametric_bootstrap,
+)
 from .geometry_diagnostics import (
     audit_mechanical_correlation_stages,
     evaluate_cross_patient_geometry,
@@ -37,5 +42,8 @@ __all__ = [
     "clopper_pearson_ci",
     "empirical_p_with_ci",
     "max_stat_fwer_p",
+    "CalibrationAwareInterfaceResult",
+    "compute_applicability_diagnostics",
+    "run_refit_parametric_bootstrap",
 ]
 

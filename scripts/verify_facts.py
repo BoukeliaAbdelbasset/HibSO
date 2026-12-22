@@ -101,7 +101,7 @@ def main() -> int:
 
     # 5. Table S1..S19 parity & Table S9 == Table S13 (4 pathways Sig. cl.)
     supp_labels = re.findall(r"\\label\{tab:s(\d+)\}", supp_t)
-    if supp_labels != [str(i) for i in range(1, 20)]:
+    if supp_labels != [str(i) for i in range(1, 27)]:
         errs.append(f"[FAIL] Supplementary table labels mismatch: {supp_labels}")
     for tok in ("0.945 & 0.36 & $+0.0005$", "0.961 & 0.64 & $-0.0061$", "0.960 & 0.80 & $+0.0027$"):
         _check("Table S13 (4 pw)", supp_t, tok, errs)

@@ -135,6 +135,7 @@ class HiBSOL1Model:
         X_train: np.ndarray,
         Y_train: np.ndarray,
         B_train: sp.csr_matrix | None = None,
+        BtB: sp.csc_matrix | None = None,
         alpha0_edge: np.ndarray | None = None,
         alpha1_edge: np.ndarray | None = None,
         sigma2: np.ndarray | None = None,
@@ -161,9 +162,9 @@ class HiBSOL1Model:
         a1 = np.maximum(a1, 0.0)
 
         s = ops.mesh.areas.sum() / obs.N
-        BtB = (obs.B.T @ obs.B).tocsc()
+        BtB_mat = (obs.B.T @ obs.B).tocsc() if BtB is None else BtB
         BtY = obs.B.T @ obs.Y
-        A0 = self._base_matrix(BtB, s)
+        A0 = self._base_matrix(BtB_mat, s)
         c_bar = obs.prior_mean()
         rhs = s * BtY + cfg.ridge * c_bar[None, :]
         ell = ops.ell

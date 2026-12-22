@@ -43,16 +43,19 @@ def standardize_obs_and_loo(
     mode: str = "normal_scores",
     eps: float = 1e-6,
     seed: int = 0,
+    plotting_pos: str = "hazen",
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Compute centered observed edge statistics Z_obs and exchangeable surrogate matrix Z_null.
+    """Compute centered observed edge statistics Z_obs and surrogate matrix Z_null.
 
     Modes:
-      - `normal_scores` (default): **Exact pooled exchangeable** Blom / van der Waerden scores.
-        Ranks all `B + 1` values `(J_obs, J_0, ..., J_{B-1})` together onto the exact same grid:
-            Z_k(e) = Phi^{-1}((rank_k(e) - 0.5) / (B + 1))
-        Eliminates the LOO ceiling mismatch (`Phi^{-1}((B-0.5)/B) > Phi^{-1}((B-1.5)/(B-1))`)
-        that caused spurious edge-FWER inflation, guaranteeing exact marginal mean 0 and exact
-        finite-sample max-statistic FWER control under any exchangeable null!
+      - `normal_scores` (default): Pooled rank-based inverse-normal scores across all
+        `M = B + 1` values `(J_obs, J_0, ..., J_{B-1})` per edge:
+          * `plotting_pos="hazen"` (default, midpoint): `(rank - 0.5) / (B + 1)`
+          * `plotting_pos="blom"`: `(rank - 0.375) / (B + 1.25)`
+        Uniform random tie-breaking preserves tie-handling symmetry conditional on
+        exchangeable surrogates; when null nuisance parameters are estimated from the
+        observed field Y, the overall test is an *approximate parametric-bootstrap*
+        calibration rather than exact finite-sample randomization inference.
       - `log_mad`: LOO median/MAD on log(J + eps).
       - `mad`: Legacy LOO median/MAD on raw J >= 0 (exhibits positive skew bias under null).
     """
@@ -64,15 +67,19 @@ def standardize_obs_and_loo(
     if mode == "normal_scores":
         M = B + 1
         all_j = np.vstack([jo[None, :], jn])  # (B + 1, E)
-        # Seed-controlled randomized permutation tie-breaking preserves exact finite-sample
-        # exchangeability across all B + 1 entries even under exact ties.
         rng = np.random.default_rng(seed)
         tie_keys = rng.random(all_j.shape)
         order = np.lexsort((tie_keys, all_j), axis=0)
         ranks = np.empty_like(order, dtype=np.float64)
         rows = np.arange(M, dtype=np.float64)[:, None]
         np.put_along_axis(ranks, order, rows + 1.0, axis=0)
-        z_all = norm.ppf(np.clip((ranks - 0.5) / M, 1e-6, 1.0 - 1e-6))
+        if plotting_pos == "hazen":
+            pp = (ranks - 0.5) / M
+        elif plotting_pos == "blom":
+            pp = (ranks - 0.375) / (M + 0.25)
+        else:
+            raise ValueError(f"Unknown plotting_pos: {plotting_pos!r} (expected 'hazen' or 'blom')")
+        z_all = norm.ppf(np.clip(pp, 1e-6, 1.0 - 1e-6))
         return z_all[0], z_all[1:]
     if mode == "log_mad":
         lo = np.log(np.maximum(jo, 0.0) + eps)
@@ -182,6 +189,7 @@ def run_cluster_permutation_inference(
     Z_loo: np.ndarray | None = None,
     Z_obs: np.ndarray | None = None,
     standardize: str = "normal_scores",
+    plotting_pos: str = "hazen",
 ) -> tuple[pd.DataFrame, np.ndarray, np.ndarray]:
     """Run cluster-level maximum-statistic permutation FWER inference.
 
@@ -200,7 +208,7 @@ def run_cluster_permutation_inference(
     ell = mesh.lengths[mesh.interior]
 
     if Z_obs is None or Z_loo is None:
-        z_o, z_l = standardize_obs_and_loo(J_obs, J_null, mode=standardize, eps=eps)
+        z_o, z_l = standardize_obs_and_loo(J_obs, J_null, mode=standardize, eps=eps, plotting_pos=plotting_pos)
         if Z_obs is None:
             Z_obs = z_o
         if Z_loo is None:

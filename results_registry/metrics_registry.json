@@ -12294,5 +12294,1084 @@
       "beta_per_surr": 1.1188931380235112
     },
     "elapsed_s": 14.886676416033879
+  },
+  "ncs_revision_m3_m6": {
+    "summary": {
+      "m3_aniso_calibration": {
+        "variants": [
+          {
+            "variant": "baseline_B199_rff200_mass",
+            "R": 50,
+            "B": 199,
+            "n_rff": 200,
+            "stat_type": "excess_sum",
+            "cluster_fwer": 0.02,
+            "cp95_lo": 0.001,
+            "cp95_hi": 0.106,
+            "edge_type1_mean": 0.029,
+            "wall_s": 328.2
+          },
+          {
+            "variant": "highB_B499_rff200_mass",
+            "R": 50,
+            "B": 499,
+            "n_rff": 200,
+            "stat_type": "excess_sum",
+            "cluster_fwer": 0.0,
+            "cp95_lo": 0.0,
+            "cp95_hi": 0.07112173646420458,
+            "edge_type1_mean": 0.028808864265927974,
+            "wall_s": 94.34843148104846
+          },
+          {
+            "variant": "highRFF_B199_rff480_mass",
+            "R": 50,
+            "B": 199,
+            "n_rff": 480,
+            "stat_type": "excess_sum",
+            "cluster_fwer": 0.02,
+            "cp95_lo": 0.0005062279831152352,
+            "cp95_hi": 0.10646954571150097,
+            "edge_type1_mean": 0.03152354570637119,
+            "wall_s": 41.31751518393867
+          },
+          {
+            "variant": "cluster_size_B199_rff200",
+            "R": 50,
+            "B": 199,
+            "n_rff": 200,
+            "stat_type": "cluster_size",
+            "cluster_fwer": 0.02,
+            "cp95_lo": 0.0005062279831152352,
+            "cp95_hi": 0.10646954571150097,
+            "edge_type1_mean": 0.029141274238227148,
+            "wall_s": 37.139873574953526
+          }
+        ]
+      },
+      "m4_topology_aware_mesh_gp": {
+        "disconnected_abs_r": {
+          "rff_gp": 0.998557099359899,
+          "mesh_matern": 0.9926767530084717
+        },
+        "cross_cavity_r": {
+          "rff_gp": 0.08556658647064706,
+          "mesh_matern": 0.0934536900006822
+        },
+        "three_cav_aniso_null_R40_B99": {
+          "rff_gp_cfwer": 0.0,
+          "rff_gp_cp95": [
+            0.0,
+            0.08809730287880335
+          ],
+          "rff_gp_cpu_s": 165.0914474921301,
+          "mesh_matern_cfwer": 0.0,
+          "mesh_matern_cp95": [
+            0.0,
+            0.08809730287880335
+          ],
+          "mesh_matern_cpu_s": 153.52570839878172
+        }
+      },
+      "m5_topology_stress_and_ablation": {
+        "rows": [
+          {
+            "topology": "square_no_hole",
+            "method": "HiBSO_raw_top8",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 1.0,
+            "off_bdy_fpr": 0.021541950113378686
+          },
+          {
+            "topology": "square_no_hole",
+            "method": "HiBSO_isoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.0,
+            "off_bdy_fpr": 0.0
+          },
+          {
+            "topology": "square_no_hole",
+            "method": "HiBSO_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 1.0,
+            "off_bdy_fpr": 0.0
+          },
+          {
+            "topology": "square_no_hole",
+            "method": "FEM_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.9333333333333333,
+            "off_bdy_fpr": 0.0
+          },
+          {
+            "topology": "square_no_hole",
+            "method": "kNN_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.8666666666666667,
+            "off_bdy_fpr": 0.00022675736961451246
+          },
+          {
+            "topology": "single_cavity",
+            "method": "HiBSO_raw_top8",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 1.0,
+            "off_bdy_fpr": 0.029655990510083035
+          },
+          {
+            "topology": "single_cavity",
+            "method": "HiBSO_isoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.0,
+            "off_bdy_fpr": 0.0
+          },
+          {
+            "topology": "single_cavity",
+            "method": "HiBSO_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 1.0,
+            "off_bdy_fpr": 0.0
+          },
+          {
+            "topology": "single_cavity",
+            "method": "FEM_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.7333333333333333,
+            "off_bdy_fpr": 0.00023724792408066428
+          },
+          {
+            "topology": "single_cavity",
+            "method": "kNN_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.9333333333333333,
+            "off_bdy_fpr": 0.0
+          },
+          {
+            "topology": "three_cavities",
+            "method": "HiBSO_raw_top8",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 1.0,
+            "off_bdy_fpr": 0.029792429792429798
+          },
+          {
+            "topology": "three_cavities",
+            "method": "HiBSO_isoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.0,
+            "off_bdy_fpr": 0.0
+          },
+          {
+            "topology": "three_cavities",
+            "method": "HiBSO_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.8666666666666667,
+            "off_bdy_fpr": 0.0
+          },
+          {
+            "topology": "three_cavities",
+            "method": "FEM_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.4,
+            "off_bdy_fpr": 0.0
+          },
+          {
+            "topology": "three_cavities",
+            "method": "kNN_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.4666666666666667,
+            "off_bdy_fpr": 0.0002442002442002442
+          },
+          {
+            "topology": "narrow_bridge",
+            "method": "HiBSO_raw_top8",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 1.0,
+            "off_bdy_fpr": 0.016301703163017035
+          },
+          {
+            "topology": "narrow_bridge",
+            "method": "HiBSO_isoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.0,
+            "off_bdy_fpr": 0.0
+          },
+          {
+            "topology": "narrow_bridge",
+            "method": "HiBSO_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.8666666666666667,
+            "off_bdy_fpr": 0.0
+          },
+          {
+            "topology": "narrow_bridge",
+            "method": "FEM_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.8666666666666667,
+            "off_bdy_fpr": 0.00048661800486618
+          },
+          {
+            "topology": "narrow_bridge",
+            "method": "kNN_anisoGP",
+            "R": 15,
+            "B": 49,
+            "hit_rate": 0.7333333333333333,
+            "off_bdy_fpr": 0.0
+          }
+        ]
+      },
+      "m6_stability_and_profiling": {
+        "stability": {
+          "R_boot": 20,
+          "mean_freq_true": 0.23295454545454544,
+          "mean_freq_off": 0.031135531135531136,
+          "frac_stable_true_ge08": 0.19318181818181818
+        },
+        "profiling": [
+          {
+            "N": 500,
+            "n_tris": 230,
+            "n_edges": 322,
+            "B": 49,
+            "triangulation_s": 0.001956357969902456,
+            "obs_spline_s": 0.024667069083079696,
+            "null_fit_s": 0.0870296930661425,
+            "surr_gen_s": 0.07458392798434943,
+            "null_splines_s": 1.0334878970170394,
+            "cluster_inf_s": 0.0031035749707370996,
+            "total_pipeline_s": 1.2248285200912505,
+            "peak_rss_mb": 954.88671875
+          },
+          {
+            "N": 1500,
+            "n_tris": 380,
+            "n_edges": 535,
+            "B": 49,
+            "triangulation_s": 0.005057214060798287,
+            "obs_spline_s": 0.028336263028904796,
+            "null_fit_s": 0.2125222790054977,
+            "surr_gen_s": 0.21603918599430472,
+            "null_splines_s": 1.542066742083989,
+            "cluster_inf_s": 0.0044393830467015505,
+            "total_pipeline_s": 2.008461067220196,
+            "peak_rss_mb": 954.88671875
+          },
+          {
+            "N": 3000,
+            "n_tris": 536,
+            "n_edges": 764,
+            "B": 49,
+            "triangulation_s": 0.006218812079168856,
+            "obs_spline_s": 0.04010305006522685,
+            "null_fit_s": 0.35737860400695354,
+            "surr_gen_s": 0.4915421500336379,
+            "null_splines_s": 2.1066818139515817,
+            "cluster_inf_s": 0.005410742945969105,
+            "total_pipeline_s": 3.007335173082538,
+            "peak_rss_mb": 954.88671875
+          }
+        ],
+        "hardware": {
+          "cpus": 28,
+          "machine": "x86_64",
+          "numpy": "2.2.6",
+          "scipy": "1.15.3",
+          "sklearn": "1.6.1"
+        }
+      },
+      "elapsed_s": 234.5680397839751
+    },
+    "file_sha256": {
+      "aniso_calibration_audit.csv": "34a56f5ca0c610c018a64957c0f03f7893f497d881a09cb098330d0313484344",
+      "ncs_revision_summary.json": "d976381d82170d31e12f85f4af5f525faeb9d16497987ab4fc19e3fa32f62a1e",
+      "pipeline_profiling.csv": "9047ae8a04ceb91746bf730028e085451a71b3494c233d796d0fb8097c1f9411",
+      "topology_aware_null.csv": "a05f4568d6be5002d0afd435a4b28d72b6e53bb945bdee741a4eaa7beb39309e",
+      "topology_stress_ablation.csv": "579767c4d7220a0bff16fed41ba6646228d48cdf94d6fbdfa39efe3b9ed36059"
+    }
+  },
+  "v7": {
+    "branch": "revision/ncs-v7-calibration-generalization",
+    "base_commit": "3526b08",
+    "plotting_position_correction": "Hazen (1914) midpoint (r-0.5)/(B+1), NOT Blom (1958) (r-0.375)/(M+0.25)",
+    "refit_bootstrap_note": "Single-level studentized refit-aware parametric bootstrap (not nested double bootstrap)",
+    "calibration_benchmark": [
+      {
+        "regime": "anisotropic_gp",
+        "variant": "fixed_hazen",
+        "R": 100,
+        "B": 199,
+        "edge_type1_mean": 0.028664596273291928,
+        "app_acceptable_frac": 0.85,
+        "wall_s": 63.170144957024604,
+        "cfwer_0.01": 0.01,
+        "cfwer_0.01_lo": 0.0002531460326818928,
+        "cfwer_0.01_hi": 0.054459385392080666,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.02,
+        "cfwer_0.025_lo": 0.0024313368239247935,
+        "cfwer_0.025_hi": 0.07038393247107005,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.02,
+        "cfwer_0.05_lo": 0.0024313368239247935,
+        "cfwer_0.05_hi": 0.07038393247107005,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.04,
+        "cfwer_0.1_lo": 0.011004493986188203,
+        "cfwer_0.1_hi": 0.09925715671265992,
+        "efwer_0.1": 0.0
+      },
+      {
+        "regime": "anisotropic_gp",
+        "variant": "fixed_blom",
+        "R": 100,
+        "B": 199,
+        "edge_type1_mean": 0.028664596273291928,
+        "app_acceptable_frac": 0.85,
+        "wall_s": 65.50937887805048,
+        "cfwer_0.01": 0.01,
+        "cfwer_0.01_lo": 0.0002531460326818928,
+        "cfwer_0.01_hi": 0.054459385392080666,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.02,
+        "cfwer_0.025_lo": 0.0024313368239247935,
+        "cfwer_0.025_hi": 0.07038393247107005,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.02,
+        "cfwer_0.05_lo": 0.0024313368239247935,
+        "cfwer_0.05_hi": 0.07038393247107005,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.04,
+        "cfwer_0.1_lo": 0.011004493986188203,
+        "cfwer_0.1_hi": 0.09925715671265992,
+        "efwer_0.1": 0.0
+      },
+      {
+        "regime": "anisotropic_gp",
+        "variant": "fixed_size_hazen",
+        "R": 100,
+        "B": 199,
+        "edge_type1_mean": 0.028664596273291928,
+        "app_acceptable_frac": 0.85,
+        "wall_s": 64.73514205706306,
+        "cfwer_0.01": 0.01,
+        "cfwer_0.01_lo": 0.0002531460326818928,
+        "cfwer_0.01_hi": 0.054459385392080666,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.01,
+        "cfwer_0.025_lo": 0.0002531460326818928,
+        "cfwer_0.025_hi": 0.054459385392080666,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.02,
+        "cfwer_0.05_lo": 0.0024313368239247935,
+        "cfwer_0.05_hi": 0.07038393247107005,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.02,
+        "cfwer_0.1_lo": 0.0024313368239247935,
+        "cfwer_0.1_hi": 0.07038393247107005,
+        "efwer_0.1": 0.0
+      },
+      {
+        "regime": "anisotropic_gp",
+        "variant": "refit_hazen",
+        "R": 100,
+        "B": 199,
+        "edge_type1_mean": 0.03161490683229813,
+        "app_acceptable_frac": 0.85,
+        "wall_s": 324.0522534690099,
+        "cfwer_0.01": 0.01,
+        "cfwer_0.01_lo": 0.0002531460326818928,
+        "cfwer_0.01_hi": 0.054459385392080666,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.02,
+        "cfwer_0.025_lo": 0.0024313368239247935,
+        "cfwer_0.025_hi": 0.07038393247107005,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.02,
+        "cfwer_0.05_lo": 0.0024313368239247935,
+        "cfwer_0.05_hi": 0.07038393247107005,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.06,
+        "cfwer_0.1_lo": 0.02233488607131637,
+        "cfwer_0.1_hi": 0.12602993458082287,
+        "efwer_0.1": 0.0
+      },
+      {
+        "regime": "anisotropic_gp",
+        "variant": "fem_spde_hazen",
+        "R": 80,
+        "B": 199,
+        "edge_type1_mean": 0.06894409937888199,
+        "app_acceptable_frac": 0.8625,
+        "wall_s": 58.28570058802143,
+        "cfwer_0.01": 0.0625,
+        "cfwer_0.01_lo": 0.020603072301885135,
+        "cfwer_0.01_hi": 0.13985707529762345,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.15,
+        "cfwer_0.025_lo": 0.07998156130971323,
+        "cfwer_0.025_hi": 0.24736411159310778,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.2,
+        "cfwer_0.05_lo": 0.11885908640498409,
+        "cfwer_0.05_hi": 0.30436886700546445,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.325,
+        "cfwer_0.1_lo": 0.22445958517745335,
+        "cfwer_0.1_hi": 0.43893704560445423,
+        "efwer_0.1": 0.0
+      },
+      {
+        "regime": "anisotropic_gp",
+        "variant": "fixed_hazen_B499",
+        "R": 100,
+        "B": 499,
+        "edge_type1_mean": 0.029192546583850933,
+        "app_acceptable_frac": 0.85,
+        "wall_s": 173.98253621999174,
+        "cfwer_0.01": 0.01,
+        "cfwer_0.01_lo": 0.0002531460326818928,
+        "cfwer_0.01_hi": 0.054459385392080666,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.02,
+        "cfwer_0.025_lo": 0.0024313368239247935,
+        "cfwer_0.025_hi": 0.07038393247107005,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.03,
+        "cfwer_0.05_lo": 0.006229971538306229,
+        "cfwer_0.05_hi": 0.08517605297428028,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.05,
+        "cfwer_0.1_lo": 0.01643187918172828,
+        "cfwer_0.1_hi": 0.11283491110546288,
+        "efwer_0.1": 0.0
+      },
+      {
+        "regime": "uneven_density",
+        "variant": "fixed_hazen",
+        "R": 100,
+        "B": 199,
+        "edge_type1_mean": 0.011708074534161492,
+        "app_acceptable_frac": 0.98,
+        "wall_s": 62.718227287055925,
+        "cfwer_0.01": 0.0,
+        "cfwer_0.01_lo": 0.0,
+        "cfwer_0.01_hi": 0.03621669264519054,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.0,
+        "cfwer_0.025_lo": 0.0,
+        "cfwer_0.025_hi": 0.03621669264519054,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.0,
+        "cfwer_0.05_lo": 0.0,
+        "cfwer_0.05_hi": 0.03621669264519054,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.0,
+        "cfwer_0.1_lo": 0.0,
+        "cfwer_0.1_hi": 0.03621669264519054,
+        "efwer_0.1": 0.0
+      },
+      {
+        "regime": "uneven_density",
+        "variant": "refit_hazen",
+        "R": 100,
+        "B": 199,
+        "edge_type1_mean": 0.01201863354037267,
+        "app_acceptable_frac": 0.98,
+        "wall_s": 296.04093599598855,
+        "cfwer_0.01": 0.0,
+        "cfwer_0.01_lo": 0.0,
+        "cfwer_0.01_hi": 0.03621669264519054,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.0,
+        "cfwer_0.025_lo": 0.0,
+        "cfwer_0.025_hi": 0.03621669264519054,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.0,
+        "cfwer_0.05_lo": 0.0,
+        "cfwer_0.05_hi": 0.03621669264519054,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.0,
+        "cfwer_0.1_lo": 0.0,
+        "cfwer_0.1_hi": 0.03621669264519054,
+        "efwer_0.1": 0.0
+      },
+      {
+        "regime": "smooth_field",
+        "variant": "fixed_hazen",
+        "R": 100,
+        "B": 199,
+        "edge_type1_mean": 0.02717391304347826,
+        "app_acceptable_frac": 1.0,
+        "wall_s": 59.26250602409709,
+        "cfwer_0.01": 0.0,
+        "cfwer_0.01_lo": 0.0,
+        "cfwer_0.01_hi": 0.03621669264519054,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.0,
+        "cfwer_0.025_lo": 0.0,
+        "cfwer_0.025_hi": 0.03621669264519054,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.01,
+        "cfwer_0.05_lo": 0.0002531460326818928,
+        "cfwer_0.05_hi": 0.054459385392080666,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.05,
+        "cfwer_0.1_lo": 0.01643187918172828,
+        "cfwer_0.1_hi": 0.11283491110546288,
+        "efwer_0.1": 0.0
+      },
+      {
+        "regime": "matern_nu15_aniso",
+        "variant": "fixed_hazen",
+        "R": 100,
+        "B": 199,
+        "edge_type1_mean": 0.04872670807453417,
+        "app_acceptable_frac": 0.94,
+        "wall_s": 62.24596845393535,
+        "cfwer_0.01": 0.02,
+        "cfwer_0.01_lo": 0.0024313368239247935,
+        "cfwer_0.01_hi": 0.07038393247107005,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.02,
+        "cfwer_0.025_lo": 0.0024313368239247935,
+        "cfwer_0.025_hi": 0.07038393247107005,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.07,
+        "cfwer_0.05_lo": 0.028605288907418595,
+        "cfwer_0.05_hi": 0.13891972845586648,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.19,
+        "cfwer_0.1_lo": 0.11844319613242615,
+        "cfwer_0.1_hi": 0.280697957973672,
+        "efwer_0.1": 0.0
+      },
+      {
+        "regime": "matern_nu15_aniso",
+        "variant": "refit_hazen",
+        "R": 100,
+        "B": 199,
+        "edge_type1_mean": 0.04956521739130435,
+        "app_acceptable_frac": 0.94,
+        "wall_s": 269.2634270209819,
+        "cfwer_0.01": 0.02,
+        "cfwer_0.01_lo": 0.0024313368239247935,
+        "cfwer_0.01_hi": 0.07038393247107005,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.02,
+        "cfwer_0.025_lo": 0.0024313368239247935,
+        "cfwer_0.025_hi": 0.07038393247107005,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.09,
+        "cfwer_0.05_lo": 0.041983595628391525,
+        "cfwer_0.05_hi": 0.16398225502964012,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.21,
+        "cfwer_0.1_lo": 0.1349436957053217,
+        "cfwer_0.1_hi": 0.3029153793505408,
+        "efwer_0.1": 0.0
+      },
+      {
+        "regime": "spatially_varying_aniso",
+        "variant": "fixed_hazen",
+        "R": 100,
+        "B": 199,
+        "edge_type1_mean": 0.07692546583850932,
+        "app_acceptable_frac": 0.77,
+        "wall_s": 62.03680111898575,
+        "cfwer_0.01": 0.2,
+        "cfwer_0.01_lo": 0.12665555210195595,
+        "cfwer_0.01_hi": 0.2918426890886282,
+        "efwer_0.01": 0.0,
+        "cfwer_0.025": 0.26,
+        "cfwer_0.025_lo": 0.17739443786765255,
+        "cfwer_0.025_hi": 0.35731206310010355,
+        "efwer_0.025": 0.0,
+        "cfwer_0.05": 0.36,
+        "cfwer_0.05_lo": 0.26640842273323456,
+        "cfwer_0.05_hi": 0.46212189332758163,
+        "efwer_0.05": 0.0,
+        "cfwer_0.1": 0.44,
+        "cfwer_0.1_lo": 0.34083602372345784,
+        "cfwer_0.1_hi": 0.5428125029367601,
+        "efwer_0.1": 0.0
+      }
+    ],
+    "partial_null_strong_fwer": {
+      "R": 80,
+      "B": 199,
+      "signal_zone_power": 0.9125,
+      "signal_cp95_lo": 0.8279916615801152,
+      "signal_cp95_hi": 0.9640936410106602,
+      "null_zone_fwer": 0.0,
+      "null_cp95_lo": 0.0,
+      "null_cp95_hi": 0.0450640350676923
+    },
+    "misspecification": [
+      {
+        "misspec": "lx_half",
+        "R": 60,
+        "B": 99,
+        "cluster_fwer": 0.0,
+        "cp95_lo": 0.0,
+        "cp95_hi": 0.05962949228633472,
+        "warn_rate": 0.11666666666666667
+      },
+      {
+        "misspec": "lx_double",
+        "R": 60,
+        "B": 99,
+        "cluster_fwer": 0.8833333333333333,
+        "cp95_lo": 0.7742838468543075,
+        "cp95_hi": 0.9517851581286857,
+        "warn_rate": 0.11666666666666667
+      },
+      {
+        "misspec": "angle_plus45",
+        "R": 60,
+        "B": 99,
+        "cluster_fwer": 0.5666666666666667,
+        "cp95_lo": 0.4324096535546156,
+        "cp95_hi": 0.6941185731578388,
+        "warn_rate": 0.11666666666666667
+      },
+      {
+        "misspec": "nugget_low",
+        "R": 60,
+        "B": 99,
+        "cluster_fwer": 0.0,
+        "cp95_lo": 0.0,
+        "cp95_hi": 0.05962949228633472,
+        "warn_rate": 0.11666666666666667
+      },
+      {
+        "misspec": "heavy_t3",
+        "R": 60,
+        "B": 99,
+        "cluster_fwer": 0.25,
+        "cp95_lo": 0.14718607379900345,
+        "cp95_hi": 0.3785963554795441,
+        "warn_rate": 0.65
+      }
+    ],
+    "disconnected_fem_spde_abs_r": {
+      "comp_aware": 0.03349383077268397,
+      "global": 0.20815000594532002
+    },
+    "topology_fem_spde": [
+      {
+        "topology": "square_no_hole",
+        "method": "HiBSO_RFF_GP",
+        "R": 25,
+        "B": 99,
+        "hit_rate": 1.0,
+        "off_bdy_fpr": 0.00014814814814814815
+      },
+      {
+        "topology": "square_no_hole",
+        "method": "HiBSO_FEM_SPDE",
+        "R": 25,
+        "B": 99,
+        "hit_rate": 1.0,
+        "off_bdy_fpr": 0.00014814814814814815
+      },
+      {
+        "topology": "single_cavity",
+        "method": "HiBSO_RFF_GP",
+        "R": 25,
+        "B": 99,
+        "hit_rate": 1.0,
+        "off_bdy_fpr": 0.0001532567049808429
+      },
+      {
+        "topology": "single_cavity",
+        "method": "HiBSO_FEM_SPDE",
+        "R": 25,
+        "B": 99,
+        "hit_rate": 1.0,
+        "off_bdy_fpr": 0.0001532567049808429
+      },
+      {
+        "topology": "three_cavities",
+        "method": "HiBSO_RFF_GP",
+        "R": 25,
+        "B": 99,
+        "hit_rate": 1.0,
+        "off_bdy_fpr": 0.0
+      },
+      {
+        "topology": "three_cavities",
+        "method": "HiBSO_FEM_SPDE",
+        "R": 25,
+        "B": 99,
+        "hit_rate": 0.96,
+        "off_bdy_fpr": 0.0
+      },
+      {
+        "topology": "narrow_bridge",
+        "method": "HiBSO_RFF_GP",
+        "R": 25,
+        "B": 99,
+        "hit_rate": 1.0,
+        "off_bdy_fpr": 0.0
+      },
+      {
+        "topology": "narrow_bridge",
+        "method": "HiBSO_FEM_SPDE",
+        "R": 25,
+        "B": 99,
+        "hit_rate": 1.0,
+        "off_bdy_fpr": 0.0
+      }
+    ],
+    "fem_spde_smoothness_diag": [
+      {
+        "arm": "alpha2_on_matern15",
+        "R": 40,
+        "B": 99,
+        "cluster_fwer05": 0.25,
+        "cp95_lo": 0.1269147989328467,
+        "cp95_hi": 0.4119619801515363,
+        "edge_fwer05": 0.0,
+        "edge_type1_mean": 0.0912267080745341,
+        "wall_s": 13.133029003976844
+      },
+      {
+        "arm": "alpha4_on_aniso_gp",
+        "R": 40,
+        "B": 99,
+        "cluster_fwer05": 0.075,
+        "cp95_lo": 0.0157421798510415,
+        "cp95_hi": 0.2038647487328989,
+        "edge_fwer05": 0.0,
+        "edge_type1_mean": 0.0559782608695652,
+        "wall_s": 13.34694588498678
+      }
+    ],
+    "caching_profiling": [
+      {
+        "N": 500,
+        "M": 230,
+        "E": 322,
+        "B": 49,
+        "nocache_s": 1.0935874739661813,
+        "cached_s": 0.9889172719558701,
+        "speedup": 1.105843233785669,
+        "peak_rss_mb": 954.88671875
+      },
+      {
+        "N": 1500,
+        "M": 380,
+        "E": 535,
+        "B": 49,
+        "nocache_s": 1.6653589439811185,
+        "cached_s": 1.627285494003445,
+        "speedup": 1.023396908605143,
+        "peak_rss_mb": 954.88671875
+      },
+      {
+        "N": 3000,
+        "M": 536,
+        "E": 764,
+        "B": 49,
+        "nocache_s": 2.10484823200386,
+        "cached_s": 2.027039709035307,
+        "speedup": 1.038385297841838,
+        "peak_rss_mb": 954.88671875
+      }
+    ],
+    "sota_brca1_official": {
+      "commits": {
+        "StarTrail": "863e944",
+        "SpaSEG": "dfa96c5",
+        "DIST": "f6d4c16"
+      },
+      "dataset": "10x_Visium_BRCA1_full_slide (Type 3a, SVG200-PCA8)",
+      "results": [
+        {
+          "frac_flagged": 0.5774518790100825,
+          "f1_0p5ell": 0.4674779620128717,
+          "f1_1p0ell": 0.7616446933593072,
+          "f1_2p0ell": 0.9646672144617913,
+          "hd95_ell": 2.130417647205109,
+          "hom_far": 0.6212121212121212,
+          "cav_far": 0.549618320610687,
+          "method": "DiST_official_tensor_admm_k4",
+          "n_clusters": 4,
+          "wall_s": 16.427192093920894
+        },
+        {
+          "frac_flagged": 0.08065994500458296,
+          "f1_0p5ell": 0.2242305057781117,
+          "f1_1p0ell": 0.45707887311327094,
+          "f1_2p0ell": 0.7890685477207297,
+          "hd95_ell": 3.524547211069979,
+          "hom_far": 0.10606060606060606,
+          "cav_far": 0.061068702290076333,
+          "method": "StarTrail_official_NNGP_top8",
+          "n_spots_fit": 900,
+          "n_channels_fit": 4,
+          "wall_s": 11.303849627031013
+        },
+        {
+          "frac_flagged": 0.1934005499541705,
+          "f1_0p5ell": 0.289690796865652,
+          "f1_1p0ell": 0.5234744329270937,
+          "f1_2p0ell": 0.8803660326956828,
+          "hd95_ell": 2.5280325102444183,
+          "hom_far": 0.22727272727272727,
+          "cav_far": 0.1984732824427481,
+          "method": "SpaSEG_official_SegNet",
+          "n_clusters": 6,
+          "wall_s": 2.2408712579635903
+        }
+      ],
+      "errors": {}
+    },
+    "external_access_audit": {
+      "zenodo_18917100": {
+        "url": "https://zenodo.org/api/records/18917100",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "swarbricklab_p08": {
+        "url": "https://api.github.com/repos/swarbricklab/P08-breast-tme-spatial-atlas",
+        "http_status": 200,
+        "bytes_peeked": 7175
+      },
+      "gse351850": {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351850",
+        "http_status": 200,
+        "bytes_peeked": 21526,
+        "has_matrix_link": true,
+        "not_found": false
+      },
+      "sthelar_20x_hf": {
+        "url": "https://huggingface.co/api/datasets/FelicieGS/STHELAR_20x",
+        "http_status": 200,
+        "bytes_peeked": 5267,
+        "gated": false,
+        "private": false,
+        "n_siblings": 51
+      },
+      "sthelar_40x_hf": {
+        "url": "https://huggingface.co/api/datasets/FelicieGS/STHELAR_40x",
+        "http_status": 200,
+        "bytes_peeked": 7062,
+        "gated": false,
+        "private": false,
+        "n_siblings": 87
+      }
+    },
+    "biological_generalization_summary": {
+      "n_slides_evaluated": 50,
+      "n_donors_evaluated": 43,
+      "level1_gse300147_multi_section_donors": 7,
+      "level1_gse300147_median_cv": 0.039872223919828566,
+      "n_bh_fdr_sig05": 16,
+      "elapsed_s": 25.074629349983297
+    },
+    "biological_generalization_table": [
+      {
+        "cohort": "Public_Verified_Visium_Cancer",
+        "heldout_pathway": "Cytotoxic_T",
+        "n_donors": 22,
+        "mean_contrast": 0.2867552771749473,
+        "ci95_lo": 0.1956956443044512,
+        "ci95_hi": 0.3792394047950887,
+        "wilcoxon_p": 4.76837158203125e-06,
+        "q_bh_fdr": 1.3510386149088544e-05
+      },
+      {
+        "cohort": "Public_Verified_Visium_Cancer",
+        "heldout_pathway": "CD8_T",
+        "n_donors": 22,
+        "mean_contrast": 0.3045846802198201,
+        "ci95_lo": 0.229253041560469,
+        "ci95_hi": 0.3831326386543129,
+        "wilcoxon_p": 9.5367431640625e-07,
+        "q_bh_fdr": 4.0531158447265625e-06
+      },
+      {
+        "cohort": "Public_Verified_Visium_Cancer",
+        "heldout_pathway": "Interferon",
+        "n_donors": 22,
+        "mean_contrast": 0.5229916795868519,
+        "ci95_lo": 0.4448753346487021,
+        "ci95_hi": 0.6059942800964336,
+        "wilcoxon_p": 4.76837158203125e-07,
+        "q_bh_fdr": 2.7020772298177085e-06
+      },
+      {
+        "cohort": "Public_Verified_Visium_Cancer",
+        "heldout_pathway": "Angiogenesis",
+        "n_donors": 22,
+        "mean_contrast": 0.589698326930694,
+        "ci95_lo": 0.5043398060827647,
+        "ci95_hi": 0.6735315706034203,
+        "wilcoxon_p": 4.76837158203125e-07,
+        "q_bh_fdr": 2.7020772298177085e-06
+      },
+      {
+        "cohort": "Public_Verified_Visium_Cancer",
+        "heldout_pathway": "B_cell_plasma",
+        "n_donors": 22,
+        "mean_contrast": 0.32568096325171,
+        "ci95_lo": 0.239609635700964,
+        "ci95_hi": 0.4130965422007895,
+        "wilcoxon_p": 2.384185791015625e-06,
+        "q_bh_fdr": 8.106231689453125e-06
+      },
+      {
+        "cohort": "Public_Verified_Visium_Cancer",
+        "heldout_pathway": "Hypoxia",
+        "n_donors": 22,
+        "mean_contrast": 0.469608340956718,
+        "ci95_lo": 0.381760282080069,
+        "ci95_hi": 0.5659047621463162,
+        "wilcoxon_p": 4.76837158203125e-07,
+        "q_bh_fdr": 2.7020772298177085e-06
+      },
+      {
+        "cohort": "HEST_Xenium_Cancer",
+        "heldout_pathway": "Cytotoxic_T",
+        "n_donors": 8,
+        "mean_contrast": 0.7510238580191108,
+        "ci95_lo": 0.5556162258635049,
+        "ci95_hi": 0.925782740340334,
+        "wilcoxon_p": 0.0078125,
+        "q_bh_fdr": 0.0088541666666666
+      },
+      {
+        "cohort": "HEST_Xenium_Cancer",
+        "heldout_pathway": "CD8_T",
+        "n_donors": 11,
+        "mean_contrast": 0.8211176453303896,
+        "ci95_lo": 0.681755844855978,
+        "ci95_hi": 0.968610001738494,
+        "wilcoxon_p": 0.0009765625,
+        "q_bh_fdr": 0.0018446180555555
+      },
+      {
+        "cohort": "HEST_Xenium_Cancer",
+        "heldout_pathway": "Interferon",
+        "n_donors": 8,
+        "mean_contrast": 0.6411920466597352,
+        "ci95_lo": 0.4982584033764007,
+        "ci95_hi": 0.7495133462730336,
+        "wilcoxon_p": 0.0078125,
+        "q_bh_fdr": 0.0088541666666666
+      },
+      {
+        "cohort": "HEST_Xenium_Cancer",
+        "heldout_pathway": "Angiogenesis",
+        "n_donors": 11,
+        "mean_contrast": 0.9164329775537396,
+        "ci95_lo": 0.7914089081837453,
+        "ci95_hi": 1.0350917624998055,
+        "wilcoxon_p": 0.0009765625,
+        "q_bh_fdr": 0.0018446180555555
+      },
+      {
+        "cohort": "HEST_Xenium_Cancer",
+        "heldout_pathway": "B_cell_plasma",
+        "n_donors": 11,
+        "mean_contrast": 0.7578274777153382,
+        "ci95_lo": 0.6368494215623188,
+        "ci95_hi": 0.8720792903660798,
+        "wilcoxon_p": 0.0009765625,
+        "q_bh_fdr": 0.0018446180555555
+      },
+      {
+        "cohort": "HEST_Xenium_Cancer",
+        "heldout_pathway": "Hypoxia",
+        "n_donors": 5,
+        "mean_contrast": 0.9815247963008884,
+        "ci95_lo": 0.8763151362903757,
+        "ci95_hi": 1.1227453352225392,
+        "wilcoxon_p": 0.0625,
+        "q_bh_fdr": 0.0625
+      },
+      {
+        "cohort": "GSE300147_HNSCC",
+        "heldout_pathway": "Cytotoxic_T",
+        "n_donors": 10,
+        "mean_contrast": 0.1951257388981075,
+        "ci95_lo": 0.1198992169358768,
+        "ci95_hi": 0.2702779025271535,
+        "wilcoxon_p": 0.00390625,
+        "q_bh_fdr": 0.005108173076923
+      },
+      {
+        "cohort": "GSE300147_HNSCC",
+        "heldout_pathway": "CD8_T",
+        "n_donors": 10,
+        "mean_contrast": 0.2319669038157819,
+        "ci95_lo": 0.1603557442181609,
+        "ci95_hi": 0.2999040578682106,
+        "wilcoxon_p": 0.001953125,
+        "q_bh_fdr": 0.0027669270833333
+      },
+      {
+        "cohort": "GSE300147_HNSCC",
+        "heldout_pathway": "Interferon",
+        "n_donors": 10,
+        "mean_contrast": 0.4440517649086469,
+        "ci95_lo": 0.3047615588420035,
+        "ci95_hi": 0.5838925677436871,
+        "wilcoxon_p": 0.001953125,
+        "q_bh_fdr": 0.0027669270833333
+      },
+      {
+        "cohort": "GSE300147_HNSCC",
+        "heldout_pathway": "Angiogenesis",
+        "n_donors": 10,
+        "mean_contrast": 0.4240005639543706,
+        "ci95_lo": 0.325608817922316,
+        "ci95_hi": 0.5288815115763797,
+        "wilcoxon_p": 0.001953125,
+        "q_bh_fdr": 0.0027669270833333
+      },
+      {
+        "cohort": "GSE300147_HNSCC",
+        "heldout_pathway": "B_cell_plasma",
+        "n_donors": 10,
+        "mean_contrast": 0.1874083323913848,
+        "ci95_lo": 0.0715133190669364,
+        "ci95_hi": 0.3222499550956895,
+        "wilcoxon_p": 0.013671875,
+        "q_bh_fdr": 0.0145263671875
+      }
+    ],
+    "v7_file_sha256": {
+      "results/v7/v7_biological_generalization_summary.json": "5267a3443a0a69a0bb7994ff196c0b02b95e764d7b58a670af9cf1a651a29bf6",
+      "results/v7/v7_caching_profiling.csv": "76b74ffa9e7cec588fb795ec38b14610a22d17adb850a805fdfa2a6dd3796777",
+      "results/v7/v7_calibration_benchmark.csv": "1b44fad06b54c1fb069e5a56ffc36ebf5d70df1ee660ce75682673204b50f13b",
+      "results/v7/v7_calibration_summary.json": "53df6fd743a1c6877c87a72f796ee4c1035b88982b3d9cbde9f0aeed3158c220",
+      "results/v7/v7_external_access_audit.json": "d6442471f58dd52dc220dc71a8d0711ae93241dd9cfaec2cfe0a436c52020528",
+      "results/v7/v7_fem_spde_smoothness_diag.csv": "6a9d62e0c299b029c246273dd9945a4d3da723c5f736b5f58575b827ae7b1892",
+      "results/v7/v7_misspecification.csv": "8088fd18497b415f8de7e6d2a93dad6f3bdf92df81f36d7a5346b350494ddfa1",
+      "results/v7/v7_multipathway_per_slide.csv": "d1fe2d48c8fb19d6df6b6cd86218353b1295e0fb8ec13b875b0367410de9a3c5",
+      "results/v7/v7_multipathway_validation.csv": "0e489ac931f2c87296f1646fe9c9b4e1e4957a439a14fa7b31c5487efd3b800d",
+      "results/v7/v7_partial_null_fwer.csv": "b20d87e7eb1af1540d9357aa92972e6ab59ac15cece84865e90e4ac3d4d6b55f",
+      "results/v7/v7_topology_fem_spde.csv": "4378aeb483d20bb21f45ec181d04d1406b6cb9685165d93b0b65964ffe2103e1",
+      "results/v7_benchmarks/sota_execution_log.json": "f1a653e395576b1111a16cafb9791175a1468a3bedf43d55b62818f43293c54e",
+      "results/v7_benchmarks/v7_sota_brca1_full.csv": "679749ad6379a4580002d7b58790102cc25d418d41f505c677242bcf426ccb20"
+    }
   }
 }

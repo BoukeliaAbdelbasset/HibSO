@@ -2,8 +2,7 @@
 
 Geometry-conditioned statistical inference of spatial interfaces on irregular biological domains with cavities.
 
-**Author:** Abdelbasset Boukelia  
-**Affiliation:** Division de Biotechnologie Industrielle, Plateforme Bio-informatique et Bio-statistique (BIBS P), Centre de Recherche en Biotechnologie (CRBt), Ali Mendjeli, Constantine, Algeria  
+**Authors:** Abdelbasset Boukelia (CRBt, Constantine, Algeria; `a.boukelia@crbt.dz`) & Rabah Lebsir (Université 8 Mai 1945 Guelma, Algeria; `rabah.lebsir@univ-guelma.dz`)  
 **Repository:** https://github.com/BoukeliaAbdelbasset/HiBSO  
 **License:** MIT (code); public datasets retain their original licenses (see `manifests/external_validation_manifest.csv`).
 
@@ -12,9 +11,9 @@ Geometry-conditioned statistical inference of spatial interfaces on irregular bi
 ## Overview
 
 HiBSO combines:
-1. **Charbonnier-regularized broken Bernstein–Bézier splines** on conforming hole-preserving triangulations (strictly convex under Gaussian fidelity with ridge $\varepsilon > 0$).
-2. **An $O(N)$ anisotropic gradient-tensor random-Fourier-feature Gaussian-process (RFF-GP) null** matched to the empirical $k$NN-MAD noise scale $\hat{\sigma}_{\mathrm{kNN}}$.
-3. **Uniform random-tie-break pooled Blom normal scores** and vertex-adjacent cluster-level maximum-statistic family-wise error rate (FWER) inference.
+1. **Charbonnier-regularized broken Bernstein–Bézier splines** ($d=1$ piecewise-affine active instantiation on conforming hole-preserving triangulations; strictly convex under Gaussian fidelity with ridge $\varepsilon > 0$).
+2. **Anisotropic gradient-tensor random-Fourier-feature Gaussian-process (RFF-GP) null** matched to the empirical $k$NN-MAD noise scale $\hat{\sigma}_{\mathrm{kNN}}$ (pure generator exhibits near-linear scaling $O(N^{1.02})$ across $N=500$–$12{,}000$; SuperLU spline solves account for 70–84% of full-pipeline time).
+3. **Uniform random-tie-break pooled Blom normal scores** and vertex-adjacent cluster-level maximum-statistic family-wise error rate (FWER) inference (approximate parametric-bootstrap calibration).
 4. **Exact equality-constrained Karush–Kuhn–Tucker (KKT) regional counterfactuals** via rank-revealing SVD and Schur-complement iterative refinement.
 
 ## Installation
@@ -52,7 +51,11 @@ python scripts/run_smoke_test.py
    ```bash
    python scripts/generate_figures.py
    ```
-4. **Verify every manuscript number against `results_registry/metrics_registry.json`**:
+4. **Reproduce the revision audits (calibration, Mesh-GP null, 4-topology 5-arm ablation, stability & profiling)**:
+   ```bash
+   python scripts/run_ncs_revision_fast.py
+   ```
+5. **Verify every manuscript number against `results_registry/metrics_registry.json`**:
    ```bash
    python scripts/verify_facts.py --latex ../latex
    ```
@@ -62,9 +65,11 @@ python scripts/run_smoke_test.py
 ```text
 hibso/              Core Python package (geometry, splines, optimization, null_models, gcie, explainability)
 baselines/          Isolated wrappers for fdaPDE, STAGATE, GraphST, SpaGCN, Tessera
-scripts/            Data download, smoke test, benchmark orchestration, figure generation, fact verifier
+scripts/            Data download, smoke test, revision suite, figure generation, fact verifier
 manifests/          SHA256-verified external file manifest and 120 -> 118 -> 89 cohort reconciliation
-results_registry/   Frozen metrics_registry.json backing all manuscript tables and figures
+results_registry/   Frozen metrics_registry.json (with SHA256 checksums) backing manuscript tables/figures
+results_revision/   Calibration, topology-aware Mesh-GP, 4-topology ablation, profiling, and BRCA1 BH-FDR outputs
+reports/            Forensic, SOTA literature, mathematical/statistical, and reproducibility audit reports
 tests/              Pytest suite (strict convexity, tie-breaking, KKT Schur residuals, RFF-GP scaling)
 ```
 
