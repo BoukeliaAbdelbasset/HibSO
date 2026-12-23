@@ -1,0 +1,10 @@
+{
+  "n_edges": 168,
+  "R": 10,
+  "cand_global_mean": -0.01459561003963144,
+  "ctrl_global_mean": -0.0015879456576695524,
+  "net_global_mean": -0.013007664381961886,
+  "wilcoxon_p_global": 0.322265625,
+  "net_local_mean": -0.026602126211959502,
+  "wilcoxon_p_local": 0.322265625
+}

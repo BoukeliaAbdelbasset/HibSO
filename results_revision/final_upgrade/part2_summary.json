@@ -1,0 +1,175 @@
+{
+  "extreme_snr_msr_fallback": {
+    "trigger_rate_step": 1.0,
+    "power": 0.47,
+    "off_bdy_fpr": 0.0,
+    "false_trigger_smooth_nulls": {
+      "smooth_field": 0.0,
+      "anisotropic_gp": 0.5,
+      "uneven_density": 0.0
+    },
+    "R": 15,
+    "B": 49
+  },
+  "kkt_positive_control": {
+    "R": 10,
+    "delta": 1.0,
+    "sigma": 0.08,
+    "cand_dR_mean": -0.0016317264152996308,
+    "ctrl_dR_mean": -0.0007732474116856465,
+    "net_dR_mean": -0.0008584790036139843,
+    "wilcoxon_p_global": 1.0,
+    "local_2ell_net_dR_mean": -0.006891220572556017,
+    "wilcoxon_p_local": 1.0
+  },
+  "brca1_vignette": {
+    "n_fwer_edges": 6,
+    "edges": [
+      {
+        "edge_idx": 263,
+        "z_gcie": 2.5758293035489004,
+        "p_fwer": 0.01,
+        "comp_side_a": "none",
+        "comp_side_b": "Invasive",
+        "n_a": 0,
+        "n_b": 42
+      },
+      {
+        "edge_idx": 266,
+        "z_gcie": 2.5758293035489004,
+        "p_fwer": 0.01,
+        "comp_side_a": "Invasive",
+        "comp_side_b": "Invasive",
+        "n_a": 8,
+        "n_b": 37
+      },
+      {
+        "edge_idx": 268,
+        "z_gcie": 2.5758293035489004,
+        "p_fwer": 0.01,
+        "comp_side_a": "Invasive",
+        "comp_side_b": "Invasive",
+        "n_a": 36,
+        "n_b": 16
+      },
+      {
+        "edge_idx": 269,
+        "z_gcie": 2.5758293035489004,
+        "p_fwer": 0.01,
+        "comp_side_a": "Invasive",
+        "comp_side_b": "Invasive",
+        "n_a": 29,
+        "n_b": 16
+      },
+      {
+        "edge_idx": 488,
+        "z_gcie": 2.5758293035489004,
+        "p_fwer": 0.01,
+        "comp_side_a": "Invasive",
+        "comp_side_b": "Invasive",
+        "n_a": 36,
+        "n_b": 22
+      },
+      {
+        "edge_idx": 780,
+        "z_gcie": 2.5758293035489004,
+        "p_fwer": 0.01,
+        "comp_side_a": "Invasive",
+        "comp_side_b": "Invasive",
+        "n_a": 17,
+        "n_b": 42
+      }
+    ],
+    "top_de_genes": [
+      {
+        "gene": "CXCL14",
+        "diff_log1p": -0.6996780670416318,
+        "mwu_p": 0.017346987541382097
+      },
+      {
+        "gene": "CPNE7",
+        "diff_log1p": -0.6377337934628007,
+        "mwu_p": 0.007497035522063438
+      },
+      {
+        "gene": "SH3BGRL",
+        "diff_log1p": -0.5723941952099437,
+        "mwu_p": 0.010310279732702252
+      },
+      {
+        "gene": "PYCARD",
+        "diff_log1p": -0.5566310466500237,
+        "mwu_p": 0.007543799504638326
+      },
+      {
+        "gene": "SNHG29",
+        "diff_log1p": -0.5478598552420559,
+        "mwu_p": 0.0035427001377165627
+      },
+      {
+        "gene": "BIK",
+        "diff_log1p": -0.5327864203123982,
+        "mwu_p": 0.008169031723604522
+      },
+      {
+        "gene": "MED16",
+        "diff_log1p": -0.525465844592831,
+        "mwu_p": 0.000829683095079833
+      },
+      {
+        "gene": "LCMT1",
+        "diff_log1p": -0.5196648223333074,
+        "mwu_p": 0.00115916100856838
+      },
+      {
+        "gene": "TGM2",
+        "diff_log1p": -0.5105473318028316,
+        "mwu_p": 0.009564757372624032
+      },
+      {
+        "gene": "DEGS2",
+        "diff_log1p": -0.5083290001560132,
+        "mwu_p": 0.0349191352669105
+      }
+    ]
+  },
+  "table_s3_uniform_b99": {
+    "rows": [
+      {
+        "N": 500,
+        "B": 99,
+        "fit_s": 0.115978840040043,
+        "gen_s": 0.1469994660001248,
+        "total_s": 0.2629783060401678,
+        "ms_per_surr": 1.4848430909103516
+      },
+      {
+        "N": 1500,
+        "B": 99,
+        "fit_s": 0.11170772206969559,
+        "gen_s": 0.38062411604914814,
+        "total_s": 0.49233183811884373,
+        "ms_per_surr": 3.844688040900486
+      },
+      {
+        "N": 3000,
+        "B": 99,
+        "fit_s": 0.2751940069720149,
+        "gen_s": 0.8203926479909569,
+        "total_s": 1.0955866549629718,
+        "ms_per_surr": 8.28679442415108
+      },
+      {
+        "N": 12000,
+        "B": 99,
+        "fit_s": 1.3743992350064218,
+        "gen_s": 5.031755157979205,
+        "total_s": 6.406154392985627,
+        "ms_per_surr": 50.825809676557625
+      }
+    ],
+    "beta": 1.0229476404664788,
+    "r2": 0.9679273265323153
+  },
+  "elapsed_s": 97.58043254702352
+}
