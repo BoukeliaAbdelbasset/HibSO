@@ -256,7 +256,7 @@ def make_fig2(reg: dict) -> None:
     ax.set_title("d  Step-detection power ($R=20$)")
     ax.legend(frameon=False, loc="center right", fontsize=5.9)
 
-    fig.text(0.01, -0.01, "*Edge FWER = 0.00 at B=199 reflects the Blom max-score ceiling (Z_max = 2.807); 2/12 regimes are significantly conservative ([0.000, 0.036]).", fontsize=5.9, color=C_GRAY)
+    fig.text(0.01, -0.01, "*Edge FWER = 0.00 at B=199 reflects the Hazen max-score ceiling (Z_max = 2.807); 2/12 regimes are significantly conservative ([0.000, 0.036]).", fontsize=5.9, color=C_GRAY)
     fig.savefig(OUT_DIR / "fig2_null_scaling_calibration_power.pdf")
     plt.close(fig)
 
