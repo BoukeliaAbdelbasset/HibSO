@@ -158,13 +158,15 @@ def compute_mesh_tfce(
     h_min: float = 0.5,
 ) -> np.ndarray:
     """Compute length-weighted Mesh-TFCE score per interior edge."""
-    return _mesh_tfce_kernel(
-        np.asarray(z, dtype=np.float64),
-        np.asarray(ell, dtype=np.float64),
-        np.asarray(indptr, dtype=np.int64),
-        np.asarray(indices, dtype=np.int64),
-        float(E), float(H), float(dh), float(h_min),
+    z_a = np.asarray(z, dtype=np.float64)
+    ell_a = np.asarray(ell, dtype=np.float64)
+    ip_a = np.asarray(indptr, dtype=np.int64)
+    ix_a = np.asarray(indices, dtype=np.int64)
+    assert z_a.ndim == 1 and ell_a.ndim == 1 and ip_a.ndim == 1
+    assert z_a.shape[0] == ell_a.shape[0] == ip_a.shape[0] - 1, (
+        f"Mesh-TFCE shape mismatch: z={z_a.shape}, ell={ell_a.shape}, indptr={ip_a.shape}"
     )
+    return _mesh_tfce_kernel(z_a, ell_a, ip_a, ix_a, float(E), float(H), float(dh), float(h_min))
 
 
 def ebh_reject(e_values: np.ndarray, q: float = 0.05) -> np.ndarray:
@@ -187,15 +189,43 @@ def ebh_reject(e_values: np.ndarray, q: float = 0.05) -> np.ndarray:
     return mask
 
 
+def bh_reject(p_values: np.ndarray, q: float = 0.05) -> np.ndarray:
+    """Benjamini-Hochberg (1995) step-up FDR procedure on K cluster p-values."""
+    p = np.asarray(p_values, dtype=np.float64)
+    m = len(p)
+    mask = np.zeros(m, dtype=bool)
+    if m == 0:
+        return mask
+    order = np.argsort(p)
+    ps = p[order]
+    thresholds = float(q) * np.arange(1, m + 1, dtype=np.float64) / m
+    ok = np.where(ps <= thresholds)[0]
+    if len(ok) > 0:
+        mask[order[: int(ok[-1]) + 1]] = True
+    return mask
+
+
+def by_reject(p_values: np.ndarray, q: float = 0.05) -> np.ndarray:
+    """Benjamini-Yekutieli (2001) step-up FDR procedure (arbitrary dependence; c(K) penalty)."""
+    m = len(p_values)
+    if m == 0:
+        return np.zeros(0, dtype=bool)
+    c_m = float(np.sum(1.0 / np.arange(1, m + 1, dtype=np.float64)))
+    return bh_reject(p_values, q=float(q) / c_m)
+
+
 def _extract_tfce_clusters(
-    tfce_obs: np.ndarray,
-    tfce_thr: float,
+    score_obs: np.ndarray,
+    thr: float,
     adj: list[list[int]],
     min_edges: int = 2,
+    rank_by: np.ndarray | None = None,
+    max_clusters: int = 15,
 ) -> list[np.ndarray]:
-    active = tfce_obs >= tfce_thr
-    visited = np.zeros(len(tfce_obs), dtype=bool)
+    active = score_obs >= thr
+    visited = np.zeros(len(score_obs), dtype=bool)
     comps: list[np.ndarray] = []
+    key_arr = score_obs if rank_by is None else rank_by
     for s in np.where(active)[0]:
         if visited[s]:
             continue
@@ -211,8 +241,22 @@ def _extract_tfce_clusters(
                     stack.append(v)
         if len(c) >= min_edges:
             comps.append(np.asarray(c, dtype=np.int64))
-    comps.sort(key=lambda idx: float(np.max(tfce_obs[idx])), reverse=True)
-    return comps
+    comps.sort(key=lambda idx: float(np.max(key_arr[idx])), reverse=True)
+    return comps[:max_clusters] if max_clusters > 0 else comps
+
+
+def _cluster_peaks_fast(
+    z_vec: np.ndarray,
+    tfce_vec: np.ndarray,
+    thr: float,
+    adj: list[list[int]],
+    min_edges: int = 2,
+    max_clusters: int = 15,
+) -> np.ndarray:
+    comps = _extract_tfce_clusters(z_vec, thr, adj, min_edges=min_edges, rank_by=tfce_vec, max_clusters=max_clusters)
+    if not comps:
+        return np.zeros(0, dtype=np.float64)
+    return np.array([float(np.max(tfce_vec[c])) for c in comps], dtype=np.float64)
 
 
 def run_mesh_tfce_and_ebh(
@@ -226,7 +270,9 @@ def run_mesh_tfce_and_ebh(
     fwer_alpha: float = 0.05,
     ebh_q: float = 0.05,
     cand_q: float = 0.85,
-    e_mode: str = "norm_tfce",
+    cl_z_thr: float = 1.65,
+    max_clusters: int = 15,
+    e_mode: str = "continuous_ebh",
     eta: float | None = None,
     kappa: float = 0.5,
     seed: int = 0,
@@ -235,7 +281,17 @@ def run_mesh_tfce_and_ebh(
     Z_null: np.ndarray | None = None,
     adj: list[list[int]] | None = None,
 ) -> dict:
-    """Run Length-Weighted Mesh-TFCE-FWER and cluster-level e-BH (arbitrary-dependence FDR)."""
+    """Run Length-Weighted Mesh-TFCE-FWER, Cluster BH/BY (K<=15), and Continuous e-BH.
+
+    Multiple-testing modes:
+      - `fwer_mask`: exact global max-TFCE FWER <= fwer_alpha with seed-growing (Z >= 1.5).
+      - `bh_mask` (`tfce_cluster_bh`): BH over K spatially separated TFCE clusters (K<=15)
+        using expected-null-cluster-rate p-values p_j = min(1, (1 + #{T_null_cl >= T_j}) / (B+1)).
+      - `by_mask` (`tfce_cluster_by`): BY over K clusters (arbitrary dependence, c(K)<=3.32).
+      - `continuous_ebh_mask` (`tfce_continuous_ebh`): continuous exponential-tilted e-values
+        E_j = exp(eta * Z_j) / max(1, (1/B) sum_b sum_k exp(eta * Z_{b,k})), eliminating the
+        Vovk-Wang discrete 0.5*sqrt(B+1) ceiling while guaranteeing empirical E_H0[sum E_k] <= 1.
+    """
     J_obs = np.asarray(J_obs, dtype=np.float64)
     J_null = np.asarray(J_null, dtype=np.float64)
     B, ne = J_null.shape
@@ -253,9 +309,14 @@ def run_mesh_tfce_and_ebh(
 
     tfce_obs = compute_mesh_tfce(Z_obs, ell, indptr, indices, E=E, H=H, dh=dh, h_min=h_min)
     tfce_null_max = np.empty(B, dtype=np.float64)
+    null_cl_lists: list[np.ndarray] = []
     for b in range(B):
         tb = compute_mesh_tfce(Z_null[b], ell, indptr, indices, E=E, H=H, dh=dh, h_min=h_min)
         tfce_null_max[b] = float(np.max(tb)) if ne > 0 else 0.0
+        pks_b = _cluster_peaks_fast(Z_null[b], tb, cl_z_thr, adj, min_edges=2, max_clusters=max_clusters)
+        if len(pks_b) > 0:
+            null_cl_lists.append(pks_b)
+    null_cl_all = np.concatenate(null_cl_lists) if null_cl_lists else np.zeros(0, dtype=np.float64)
 
     # 1. Edge-wise TFCE-FWER p-values (max-stat over all interior edges)
     exceed = np.sum(tfce_null_max[:, None] >= tfce_obs[None, :], axis=0)
@@ -263,9 +324,7 @@ def run_mesh_tfce_and_ebh(
     fwer_peak_mask = p_fwer_edge <= fwer_alpha
     global_fwer_p = float(np.min(p_fwer_edge)) if ne > 0 else 1.0
 
-    # FWER-certified seed-grown TFCE cluster mask: start strictly from edges rejecting
-    # p_fwer_edge <= fwer_alpha, then expand via BFS along edges with Z_obs >= 1.5.
-    # Preserves exact global FWER <= fwer_alpha (zero edges flagged if no peak rejects).
+    # FWER-certified seed-grown TFCE cluster mask (preserves exact global FWER <= fwer_alpha)
     fwer_mask = fwer_peak_mask.copy()
     if np.any(fwer_peak_mask):
         stack = [int(i) for i in np.where(fwer_peak_mask)[0]]
@@ -276,40 +335,88 @@ def run_mesh_tfce_and_ebh(
                     fwer_mask[v] = True
                     stack.append(v)
 
-    # 2. Candidate TFCE clusters formed from connected components of Z_obs >= 1.65 (min_edges=2)
-    thr_cand = 1.65
-    cand_comps = _extract_tfce_clusters(Z_obs, thr_cand, adj, min_edges=2)
-    # Also compute p-values per cluster using TFCE max-null
+    # 2. Candidate TFCE clusters (connected components of Z_obs >= cl_z_thr, K <= max_clusters)
+    cand_comps = _extract_tfce_clusters(
+        Z_obs, cl_z_thr, adj, min_edges=2, rank_by=tfce_obs, max_clusters=max_clusters
+    )
     cl_peaks = np.array([float(np.max(tfce_obs[c])) for c in cand_comps], dtype=np.float64) if cand_comps else np.zeros(0)
-    cl_ps = np.array([(1.0 + float(np.sum(tfce_null_max >= pk))) / (B + 1.0) for pk in cl_peaks], dtype=np.float64)
+    cl_ps_fwer = np.array([(1.0 + float(np.sum(tfce_null_max >= pk))) / (B + 1.0) for pk in cl_peaks], dtype=np.float64)
 
-    # e-value constructions
-    e_p2e = (kappa * (cl_ps ** (kappa - 1.0))) if len(cl_ps) else np.zeros(0)
-    # Surrogate-normalized exponential-tilted TFCE e-value:
-    # Choose eta scaled inversely to null-max spread so E_H0[exp(eta * T_max)] is well-behaved
+    # Mode 1: Expected-null-cluster-rate p-values for Cluster BH & BY
+    # p_cl_rate(T_j) = min(1, (1 + #{null clusters across B draws >= T_j}) / (B + 1))
+    if len(cl_peaks) > 0:
+        cl_ps_rate = np.array(
+            [min(1.0, (1.0 + float(np.sum(null_cl_all >= pk))) / (B + 1.0)) for pk in cl_peaks],
+            dtype=np.float64,
+        )
+    else:
+        cl_ps_rate = np.zeros(0, dtype=np.float64)
+    rej_bh = bh_reject(cl_ps_rate, q=ebh_q)
+    rej_by = by_reject(cl_ps_rate, q=ebh_q)
+
+    # Discrete Vovk-Wang calibrator (kept for reference comparison)
+    e_p2e = (kappa * (cl_ps_fwer ** (kappa - 1.0))) if len(cl_ps_fwer) else np.zeros(0)
+
+    # Mode 2: Continuous exponential-tilted e-values calibrated over null cluster sums (NO B-cap!)
+    mu_n = float(np.mean(tfce_null_max))
     sd_n = max(float(np.std(tfce_null_max)), 1e-6)
-    eta_eff = float(eta) if eta is not None else float(1.0 / sd_n)
-    # Shift by max for numerical stability (cancels identically in numerator/denominator!)
-    all_shift = float(np.max(tfce_null_max))
-    denom_e = float(np.mean(np.exp(np.clip(eta_eff * (tfce_null_max - all_shift), -50.0, 50.0))))
-    e_norm = np.exp(np.clip(eta_eff * (cl_peaks - all_shift), -50.0, 50.0)) / max(denom_e, 1e-15) if len(cl_peaks) else np.zeros(0)
-    e_use = e_norm if e_mode == "norm_tfce" else e_p2e
+    eta_eff = float(eta) if eta is not None else 2.2
+    if len(null_cl_all) > 0:
+        z_null_cl = (null_cl_all - mu_n) / sd_n
+        # log( (1/B) * sum_{b,k} exp(eta * z_{b,k}) ) via stable logsumexp
+        m_shift = float(np.max(eta_eff * z_null_cl))
+        log_denom = m_shift + float(np.log(max(float(np.sum(np.exp(np.clip(eta_eff * z_null_cl - m_shift, -60.0, 0.0)))) / B, 1e-30)))
+    else:
+        log_denom = 0.0
+    log_denom = max(log_denom, 0.0)
+    if len(cl_peaks) > 0:
+        z_obs_cl = (cl_peaks - mu_n) / sd_n
+        e_cont = np.exp(np.clip(eta_eff * z_obs_cl - log_denom, -40.0, 40.0))
+    else:
+        e_cont = np.zeros(0, dtype=np.float64)
 
-    rej_cl = ebh_reject(e_use, q=ebh_q)
-    ebh_mask = np.zeros(ne, dtype=bool)
-    for c_idx, flag in zip(cand_comps, rej_cl):
-        if flag:
-            ebh_mask[c_idx] = True
+    # Legacy max-null-normalized e-value (kept for backward compatibility)
+    eta_leg = 1.0 / sd_n
+    all_shift = float(np.max(tfce_null_max))
+    denom_leg = float(np.mean(np.exp(np.clip(eta_leg * (tfce_null_max - all_shift), -50.0, 50.0))))
+    e_norm = np.exp(np.clip(eta_leg * (cl_peaks - all_shift), -50.0, 50.0)) / max(denom_leg, 1e-15) if len(cl_peaks) else np.zeros(0)
+
+    rej_cont_ebh = ebh_reject(e_cont, q=ebh_q)
+    rej_norm_ebh = ebh_reject(e_norm, q=ebh_q)
+    rej_p2e_ebh = ebh_reject(e_p2e, q=ebh_q)
+    if e_mode == "p_to_e":
+        rej_cl = rej_p2e_ebh
+    elif e_mode == "norm_tfce":
+        rej_cl = rej_norm_ebh
+    else:
+        rej_cl = rej_cont_ebh
+
+    def _mask_from_cl(flags: np.ndarray) -> np.ndarray:
+        m = np.zeros(ne, dtype=bool)
+        for c_idx, fl in zip(cand_comps, flags):
+            if fl:
+                m[c_idx] = True
+        return m
+
+    ebh_mask = _mask_from_cl(rej_cl)
+    cont_ebh_mask = _mask_from_cl(rej_cont_ebh)
+    bh_mask = _mask_from_cl(rej_bh)
+    by_mask = _mask_from_cl(rej_by)
 
     cl_rows = [
         {
             "cluster_id": int(i),
             "n_edges": int(len(c)),
             "tfce_peak": float(cl_peaks[i]),
-            "p_fwer": float(cl_ps[i]),
+            "p_fwer": float(cl_ps_fwer[i]),
+            "p_cl_rate": float(cl_ps_rate[i]),
+            "bh_rejected": bool(rej_bh[i]),
+            "by_rejected": bool(rej_by[i]),
             "e_p2e_kappa05": float(e_p2e[i]),
             "e_norm_tfce": float(e_norm[i]),
+            "e_continuous": float(e_cont[i]),
             "ebh_rejected": bool(rej_cl[i]),
+            "cont_ebh_rejected": bool(rej_cont_ebh[i]),
         }
         for i, c in enumerate(cand_comps)
     ]
@@ -322,12 +429,17 @@ def run_mesh_tfce_and_ebh(
         "fwer_mask": fwer_mask,
         "fwer_peak_mask": fwer_peak_mask,
         "ebh_mask": ebh_mask,
+        "continuous_ebh_mask": cont_ebh_mask,
+        "bh_mask": bh_mask,
+        "by_mask": by_mask,
         "ebh_clusters": pd.DataFrame(cl_rows),
         "p2e_finite_b_ceiling": float(kappa * ((1.0 / (B + 1.0)) ** (kappa - 1.0))),
-        "cand_thr": thr_cand,
+        "cand_thr": cl_z_thr,
+        "n_null_clusters_mean": float(len(null_cl_all) / max(B, 1)),
         "numba_accelerated": _HAS_NUMBA,
         "e_mode": e_mode,
         "ebh_q": float(ebh_q),
         "eta_eff": eta_eff,
+        "e_cont_null_sum_mean": float(np.sum(np.exp(np.clip(eta_eff * ((null_cl_all - mu_n) / sd_n) - log_denom, -60.0, 40.0))) / max(B, 1)) if len(null_cl_all) > 0 else 0.0,
     }
 

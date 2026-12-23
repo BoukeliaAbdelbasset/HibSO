@@ -193,18 +193,73 @@ def _tail_stat(e: np.ndarray) -> float:
     return float(max(0.0, ex_k) + 2.0 * qr)
 
 
+def _one_sided_flat_tail_score(X: np.ndarray, R: np.ndarray, k_grad: int = 12, k_quad: int = 21, flat_pct: float = 70.0) -> float:
+    """Strictly one-sided heavy upper-tail score on flat-region local-quadratic residuals.
+
+    Compares flat-region residuals (bottom `flat_pct`% gradient norm) against the analytical
+    Gaussian benchmark (excess kurtosis 0, p99/p75(|z|) = 3.82), completely eliminating
+    sensitivity to conservative/rough surrogate lengthscales such as `lx_half`.
+    """
+    N = len(X)
+    if N < 40:
+        return 0.0
+    kg = min(max(k_grad, 6), N)
+    kf = min(max(k_quad, 10), N)
+    _, nn = cKDTree(X).query(X, k=max(kg, kf))
+    # Local-linear gradient norm to isolate flat interior (exclude steps / high curvature)
+    nb_g = nn[:, 1:kg]
+    dx_g = X[nb_g] - X[:, None, :]
+    sc_g = np.maximum(np.std(dx_g, axis=(1, 2), keepdims=True), 1e-9)
+    D_g = np.concatenate([np.ones((N, kg - 1, 1), dtype=np.float64), dx_g / sc_g], axis=2)
+    DTD_g = np.einsum("nki,nkj->nij", D_g, D_g)
+    DTD_g[:, 0, 0] += 1e-8
+    DTD_g[:, 1, 1] += 1e-3
+    DTD_g[:, 2, 2] += 1e-3
+    R_std = R / np.maximum(np.std(R, axis=0, keepdims=True), 1e-9)
+    bw_g = np.linalg.solve(DTD_g, np.einsum("nki,nkg->nig", D_g, R_std[nb_g]))
+    g_phys = bw_g[:, 1:3, :] / sc_g
+    gnorm = np.sqrt(np.mean(np.sum(g_phys ** 2, axis=1), axis=1))
+    flat_m = gnorm <= np.percentile(gnorm, flat_pct)
+    if int(flat_m.sum()) < 30:
+        flat_m = np.ones(N, dtype=bool)
+
+    # Local-quadratic residuals standardized robustly by MAD (preserves heavy tails!)
+    nb_q = nn[:, 1:kf]
+    dx_q = X[nb_q] - X[:, None, :]
+    sc_q = np.maximum(np.std(dx_q, axis=(1, 2), keepdims=True), 1e-9)
+    u1, u2 = dx_q[:, :, 0:1] / sc_q, dx_q[:, :, 1:2] / sc_q
+    D_q = np.concatenate([np.ones((N, kf - 1, 1), dtype=np.float64), u1, u2, u1 * u1, u1 * u2, u2 * u2], axis=2)
+    DTD_q = np.einsum("nki,nkj->nij", D_q, D_q) + np.diag([1e-8, 1e-3, 1e-3, 1e-2, 1e-2, 1e-2])[None, :, :]
+    beta_q = np.linalg.solve(DTD_q, np.einsum("nki,nkg->nig", D_q, R[nb_q]))
+    e_flat = R[flat_m] - beta_q[flat_m, 0, :]
+    med = np.median(e_flat, axis=0, keepdims=True)
+    mad = np.maximum(1.482602218505602 * np.median(np.abs(e_flat - med), axis=0, keepdims=True), 1e-9)
+    z = (e_flat - med) / mad
+
+    ex_k = float(np.mean(np.maximum(0.0, kurtosis(z, axis=0, fisher=True))))
+    ap = np.abs(z)
+    q99 = float(np.mean(np.quantile(ap, 0.99, axis=0)))
+    q75 = max(float(np.mean(np.quantile(ap, 0.75, axis=0))), 1e-6)
+    qr = max(0.0, q99 / q75 - 3.82)
+    return float(ex_k + 2.0 * qr)
+
+
 def compute_v8_gof_axes(
     X: np.ndarray,
     Y: np.ndarray,
     ns: AnisoGPNullModel,
     n_probes: int = 10,
     seed: int = 314,
+    active_student_t: bool = False,
 ) -> dict[str, float]:
     """Compute surrogate-calibrated residual-based V8 GoF axes (zero spline solves).
 
-    Uses Gaussian-nugget reference surrogates so:
-      - isotropic patch-dispersion noise cancels out of `t_rot` (isolating rotating anisotropy),
-      - low-nugget local-quadratic curvature error cancels out of `t_tail` (isolating heavy tails).
+    Uses:
+      - `t_dir_pos`: strictly one-sided anti-conservative directional semivariogram log-ratio.
+      - `t_rot`: Gaussian-reference-calibrated axial Rayleigh orientation dispersion.
+      - `t_tail`: strictly one-sided flat-region heavy upper-tail score against analytical
+        Gaussian benchmark (gated down to 0 when `active_student_t=True` and Task 2.2's
+        Student-t scale-mixture null already accommodates heavy tails with nu_hat < 15).
     """
     X = np.asarray(X, dtype=np.float64)
     Y2 = np.asarray(Y, dtype=np.float64)
@@ -214,17 +269,20 @@ def compute_v8_gof_axes(
     t_dir = _one_sided_directional_variogram(X, R, ns, n_probes=n_probes, seed=seed)
 
     tr_obs = _patchwise_rayleigh_dispersion(X, R)
-    tt_obs = _tail_stat(_loc_quad_res(X, R))
     rng_g = np.random.default_rng(seed + 7)
-    ns_g = AnisoGPNullModel(**{**ns.__dict__, "nug_pool": rng_g.normal(size=ns.nug_pool.shape)})
+    ns_g = AnisoGPNullModel(**{**ns.__dict__, "nug_pool": rng_g.normal(size=ns.nug_pool.shape), "v8_robust": False, "nu_hat": float("inf")})
     n_p = max(4, int(n_probes))
-    tr_s, tt_s = [], []
-    for b in range(n_p):
-        Rs = generate_aniso_gp_surrogate(ns_g, X, seed=seed + 101 + b, n_rff=160) - ns.trend
-        tr_s.append(_patchwise_rayleigh_dispersion(X, Rs))
-        tt_s.append(_tail_stat(_loc_quad_res(X, Rs)))
+    tr_s = [
+        _patchwise_rayleigh_dispersion(X, generate_aniso_gp_surrogate(ns_g, X, seed=seed + 101 + b, n_rff=160) - ns.trend)
+        for b in range(n_p)
+    ]
     t_rot = float(max(0.0, tr_obs - float(np.mean(tr_s))) / max(float(np.std(tr_s)), 0.05))
-    t_tail = float(max(0.0, tt_obs - float(np.mean(tt_s))) / max(float(np.std(tt_s)), 0.5))
+
+    if active_student_t and getattr(ns, "v8_robust", False) and np.isfinite(getattr(ns, "nu_hat", float("inf"))) and ns.nu_hat < 15.0:
+        t_tail = 0.0
+    else:
+        R_tail = (R / ns.sig_loc) if (getattr(ns, "sig_loc", None) is not None) else R
+        t_tail = _one_sided_flat_tail_score(X, R_tail)
     return {"t_dir_pos": t_dir, "t_rot": t_rot, "t_tail": t_tail}
 
 

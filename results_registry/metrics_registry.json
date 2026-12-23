@@ -15344,5 +15344,457 @@
       "task23_ns_fem_spde.json": "2b13a0b97cb511954cd8fc212ce64f67f0603213e87f73927d84f9132005e1f7",
       "task23_ns_fem_spde_per_rep.csv": "3929661cd5f8a374c9806b80aee9efbee9e199efa0c5f3f43fc68a10c2e786be"
     }
+  },
+  "v8_phase25_3": {
+    "branch": "revision/ncs-v8-phase25-3",
+    "base_parent_sha": "942aa8d",
+    "base_code_sha": "c94187d",
+    "reports": [
+      "V8_PHASE25_INTEGRATION_AUDIT.md",
+      "V8_PHASE3_CALIBRATE_COHORTS_AUDIT.md"
+    ],
+    "phase25_task25a_unified_conformal": {
+      "n_cal": 520,
+      "alpha_fa": 0.05,
+      "tau_fa": 2.1505565523779677,
+      "indomain_fa_rate": 0.03333333333333333,
+      "indomain_fa_cp95": [
+        0.014498755997796075,
+        0.06462099231116221
+      ],
+      "lx_half_fa_rate": 0.05,
+      "lx_half_fa_cp95": [
+        0.01043232964434822,
+        0.13924324672110006
+      ],
+      "rot_t_rot_auroc": 0.910451388888889,
+      "rot_raw_cfwer": 0.16666666666666666,
+      "rot_post_abstain_cfwer": 0.1282051282051282,
+      "rot_n_accepted": 39,
+      "severe_overall_auroc": 0.7787413194444444,
+      "raw_severe_cfwer": 0.2833333333333333,
+      "post_abstain_severe_cfwer": 0.08695652173913043,
+      "post_abstain_severe_cp95": [
+        0.042489177290823306,
+        0.15410523121540912
+      ],
+      "n_severe_accepted": 115,
+      "n_severe_total": 240,
+      "per_family": [
+        {
+          "family": "anisotropic_gp",
+          "R": 60,
+          "abstain_rate": 0.0,
+          "raw_cfwer": 0.0,
+          "post_abstain_cfwer": 0.0,
+          "n_accepted": 60,
+          "auroc_vs_indomain": null,
+          "spde_frac": 0.0
+        },
+        {
+          "family": "uneven_density",
+          "R": 60,
+          "abstain_rate": 0.13333333333333333,
+          "raw_cfwer": 0.016666666666666666,
+          "post_abstain_cfwer": 0.019230769230769232,
+          "n_accepted": 52,
+          "auroc_vs_indomain": null,
+          "spde_frac": 0.23333333333333334
+        },
+        {
+          "family": "smooth_field",
+          "R": 60,
+          "abstain_rate": 0.0,
+          "raw_cfwer": 0.0,
+          "post_abstain_cfwer": 0.0,
+          "n_accepted": 60,
+          "auroc_vs_indomain": null,
+          "spde_frac": 0.13333333333333333
+        },
+        {
+          "family": "matern_nu15_aniso",
+          "R": 60,
+          "abstain_rate": 0.0,
+          "raw_cfwer": 0.0,
+          "post_abstain_cfwer": 0.0,
+          "n_accepted": 60,
+          "auroc_vs_indomain": null,
+          "spde_frac": 0.0
+        },
+        {
+          "family": "isotropic_gp",
+          "R": 60,
+          "abstain_rate": 0.08333333333333333,
+          "raw_cfwer": 0.0,
+          "post_abstain_cfwer": 0.0,
+          "n_accepted": 55,
+          "auroc_vs_indomain": null,
+          "spde_frac": 0.2
+        },
+        {
+          "family": "heteroscedastic",
+          "R": 60,
+          "abstain_rate": 1.0,
+          "raw_cfwer": 0.0,
+          "post_abstain_cfwer": null,
+          "n_accepted": 0,
+          "auroc_vs_indomain": null,
+          "spde_frac": 0.31666666666666665
+        },
+        {
+          "family": "lx_double",
+          "R": 60,
+          "abstain_rate": 0.7333333333333333,
+          "raw_cfwer": 0.6166666666666667,
+          "post_abstain_cfwer": 0.25,
+          "n_accepted": 16,
+          "auroc_vs_indomain": 0.9629513888888889,
+          "spde_frac": 0.0
+        },
+        {
+          "family": "angle_plus45",
+          "R": 60,
+          "abstain_rate": 0.9833333333333333,
+          "raw_cfwer": 0.35,
+          "post_abstain_cfwer": 1.0,
+          "n_accepted": 1,
+          "auroc_vs_indomain": 0.9911805555555555,
+          "spde_frac": 0.0
+        },
+        {
+          "family": "spatially_varying_aniso",
+          "R": 60,
+          "abstain_rate": 0.35,
+          "raw_cfwer": 0.16666666666666666,
+          "post_abstain_cfwer": 0.1282051282051282,
+          "n_accepted": 39,
+          "auroc_vs_indomain": 0.8802777777777777,
+          "spde_frac": 0.7333333333333333
+        },
+        {
+          "family": "heavy_t3",
+          "R": 60,
+          "abstain_rate": 0.016666666666666666,
+          "raw_cfwer": 0.0,
+          "post_abstain_cfwer": 0.0,
+          "n_accepted": 59,
+          "auroc_vs_indomain": 0.28055555555555556,
+          "spde_frac": 0.016666666666666666
+        },
+        {
+          "family": "lx_half",
+          "R": 60,
+          "abstain_rate": 0.05,
+          "raw_cfwer": 0.0,
+          "post_abstain_cfwer": 0.0,
+          "n_accepted": 57,
+          "auroc_vs_indomain": null,
+          "spde_frac": 0.0
+        },
+        {
+          "family": "nugget_low",
+          "R": 60,
+          "abstain_rate": 0.0,
+          "raw_cfwer": 0.016666666666666666,
+          "post_abstain_cfwer": 0.016666666666666666,
+          "n_accepted": 60,
+          "auroc_vs_indomain": null,
+          "spde_frac": 0.0
+        }
+      ]
+    },
+    "phase25_task25b_null_b499": {
+      "tfce_fwer_hit": {
+        "rate": 0.015,
+        "k": 3,
+        "R": 200,
+        "cp95": [
+          0.0031041076215550857,
+          0.043208281917709784
+        ]
+      },
+      "bh_q05_fdp": {
+        "rate": 0.0,
+        "k": 0,
+        "R": 200,
+        "cp95": [
+          0.0,
+          0.0182753403551488
+        ]
+      },
+      "by_q05_fdp": {
+        "rate": 0.0,
+        "k": 0,
+        "R": 200,
+        "cp95": [
+          0.0,
+          0.0182753403551488
+        ]
+      },
+      "cont_ebh_q05_fdp": {
+        "rate": 0.0,
+        "k": 0,
+        "R": 200,
+        "cp95": [
+          0.0,
+          0.0182753403551488
+        ]
+      },
+      "p2e_q05_fdp": {
+        "rate": 0.0,
+        "k": 0,
+        "R": 200,
+        "cp95": [
+          0.0,
+          0.0182753403551488
+        ]
+      },
+      "mean_e_cont_null_sum": 1.0,
+      "p2e_finite_b_ceiling_b499": 11.180339887498949,
+      "mean_n_null_cl": 3.0151402805611225
+    },
+    "phase25_task25b_her2st": {
+      "z8_median_f1": 0.45184229302581225,
+      "z8_mean_f1": 0.45786783870675263,
+      "z8_mean_hom": 0.05886580412497309,
+      "z8_mean_cav": 0.10272593960038781,
+      "fwer_median_f1": 0.0,
+      "fwer_mean_f1": 0.0,
+      "fwer_mean_hom": 0.0,
+      "fwer_mean_cav": 0.0,
+      "bh_median_f1": 0.0,
+      "bh_mean_f1": 0.0,
+      "bh_mean_hom": 0.0,
+      "bh_mean_cav": 0.0,
+      "by_median_f1": 0.0,
+      "by_mean_f1": 0.0,
+      "by_mean_hom": 0.0,
+      "by_mean_cav": 0.0,
+      "cont_ebh_median_f1": 0.0,
+      "cont_ebh_mean_f1": 0.0,
+      "cont_ebh_mean_hom": 0.0,
+      "cont_ebh_mean_cav": 0.0
+    },
+    "phase3_task31_smooth_null": [
+      {
+        "method": "SpaSEG_raw",
+        "R": 20,
+        "hits": 0,
+        "hallucination_rate": 0.0,
+        "cp95_lo": 0.0,
+        "cp95_hi": 0.16843347098308548
+      },
+      {
+        "method": "SpaSEG_cal",
+        "R": 20,
+        "hits": 0,
+        "hallucination_rate": 0.0,
+        "cp95_lo": 0.0,
+        "cp95_hi": 0.16843347098308548
+      },
+      {
+        "method": "DiST_raw",
+        "R": 20,
+        "hits": 20,
+        "hallucination_rate": 1.0,
+        "cp95_lo": 0.8315665290169145,
+        "cp95_hi": 1.0
+      },
+      {
+        "method": "DiST_cal",
+        "R": 20,
+        "hits": 0,
+        "hallucination_rate": 0.0,
+        "cp95_lo": 0.0,
+        "cp95_hi": 0.16843347098308548
+      },
+      {
+        "method": "StarTrail_raw",
+        "R": 20,
+        "hits": 20,
+        "hallucination_rate": 1.0,
+        "cp95_lo": 0.8315665290169145,
+        "cp95_hi": 1.0
+      },
+      {
+        "method": "StarTrail_cal",
+        "R": 20,
+        "hits": 0,
+        "hallucination_rate": 0.0,
+        "cp95_lo": 0.0,
+        "cp95_hi": 0.16843347098308548
+      }
+    ],
+    "phase3_task31_isolated_rss": [
+      {
+        "dataset": "BRCA1_full",
+        "method": "SpaSEG",
+        "peak_rss_mb": 2497.33203125
+      },
+      {
+        "dataset": "BRCA1_full",
+        "method": "DiST",
+        "peak_rss_mb": 2497.1953125
+      },
+      {
+        "dataset": "BRCA1_full",
+        "method": "HiBSO_Calibrate",
+        "peak_rss_mb": 2497.2265625
+      },
+      {
+        "dataset": "BRCA1_full",
+        "method": "HiBSO_V8_ADMM",
+        "peak_rss_mb": 2497.28125
+      }
+    ],
+    "phase3_task32_donor_wilcoxon": [
+      {
+        "pair": "SpaSEG_raw vs HiBSO_Cal(SpaSEG)",
+        "metric": "cav_far",
+        "n_donors": 8,
+        "raw_mean": 0.1768368793575082,
+        "cal_mean": 0.013822175861085174,
+        "delta_mean": -0.163014703496423,
+        "wilcoxon_p_raw": 0.0078125,
+        "wilcoxon_p_holm": 0.046875
+      },
+      {
+        "pair": "SpaSEG_raw vs HiBSO_Cal(SpaSEG)",
+        "metric": "hom_far",
+        "n_donors": 13,
+        "raw_mean": 0.10579677975025037,
+        "cal_mean": 0.0065909674954018165,
+        "delta_mean": -0.09920581225484856,
+        "wilcoxon_p_raw": 0.001953125,
+        "wilcoxon_p_holm": 0.013671875
+      },
+      {
+        "pair": "SpaSEG_raw vs HiBSO_Cal(SpaSEG)",
+        "metric": "f1_1p0ell",
+        "n_donors": 13,
+        "raw_mean": 0.5549745945830948,
+        "cal_mean": 0.13356482464178313,
+        "delta_mean": -0.4214097699413117,
+        "wilcoxon_p_raw": 0.000244140625,
+        "wilcoxon_p_holm": 0.0029296875
+      },
+      {
+        "pair": "SpaSEG_raw vs HiBSO_Cal(SpaSEG)",
+        "metric": "hd95_ell",
+        "n_donors": 6,
+        "raw_mean": 10.686642359065589,
+        "cal_mean": 10.25840090069336,
+        "delta_mean": -0.4282414583722301,
+        "wilcoxon_p_raw": 0.4375,
+        "wilcoxon_p_holm": 1.0
+      },
+      {
+        "pair": "DiST_raw vs HiBSO_Cal(DiST)",
+        "metric": "cav_far",
+        "n_donors": 8,
+        "raw_mean": 0.20600921665516364,
+        "cal_mean": 0.012762234187568156,
+        "delta_mean": -0.19324698246759547,
+        "wilcoxon_p_raw": 0.0078125,
+        "wilcoxon_p_holm": 0.046875
+      },
+      {
+        "pair": "DiST_raw vs HiBSO_Cal(DiST)",
+        "metric": "hom_far",
+        "n_donors": 13,
+        "raw_mean": 0.16641953896635586,
+        "cal_mean": 0.014792101145588356,
+        "delta_mean": -0.1516274378207675,
+        "wilcoxon_p_raw": 0.0009765625,
+        "wilcoxon_p_holm": 0.0087890625
+      },
+      {
+        "pair": "DiST_raw vs HiBSO_Cal(DiST)",
+        "metric": "f1_1p0ell",
+        "n_donors": 13,
+        "raw_mean": 0.5289798661785913,
+        "cal_mean": 0.1346030585076851,
+        "delta_mean": -0.3943768076709062,
+        "wilcoxon_p_raw": 0.000732421875,
+        "wilcoxon_p_holm": 0.00732421875
+      },
+      {
+        "pair": "DiST_raw vs HiBSO_Cal(DiST)",
+        "metric": "hd95_ell",
+        "n_donors": 6,
+        "raw_mean": 11.030261734112079,
+        "cal_mean": 8.664429595028865,
+        "delta_mean": -2.3658321390832113,
+        "wilcoxon_p_raw": 0.8125,
+        "wilcoxon_p_holm": 1.0
+      },
+      {
+        "pair": "StarTrail_raw_top8 vs HiBSO_Cal(StarTrail)",
+        "metric": "cav_far",
+        "n_donors": 8,
+        "raw_mean": 0.09325692702544272,
+        "cal_mean": 0.013909970238095239,
+        "delta_mean": -0.07934695678734748,
+        "wilcoxon_p_raw": 0.015625,
+        "wilcoxon_p_holm": 0.0625
+      },
+      {
+        "pair": "StarTrail_raw_top8 vs HiBSO_Cal(StarTrail)",
+        "metric": "hom_far",
+        "n_donors": 13,
+        "raw_mean": 0.0729589156590912,
+        "cal_mean": 0.01811391200654299,
+        "delta_mean": -0.0548450036525482,
+        "wilcoxon_p_raw": 0.0009765625,
+        "wilcoxon_p_holm": 0.0087890625
+      },
+      {
+        "pair": "StarTrail_raw_top8 vs HiBSO_Cal(StarTrail)",
+        "metric": "f1_1p0ell",
+        "n_donors": 13,
+        "raw_mean": 0.37969385920534565,
+        "cal_mean": 0.11201314199810561,
+        "delta_mean": -0.26768071720724007,
+        "wilcoxon_p_raw": 0.00048828125,
+        "wilcoxon_p_holm": 0.00537109375
+      },
+      {
+        "pair": "StarTrail_raw_top8 vs HiBSO_Cal(StarTrail)",
+        "metric": "hd95_ell",
+        "n_donors": 6,
+        "raw_mean": 10.23800985870369,
+        "cal_mean": 8.82688294472185,
+        "delta_mean": -1.4111269139818399,
+        "wilcoxon_p_raw": 0.625,
+        "wilcoxon_p_holm": 1.0
+      }
+    ],
+    "phase3_task32_rao_donor_test": {
+      "n_donors": 13,
+      "bdy_median": 0.08041719793285934,
+      "ctrl_median": 0.0400243497905808,
+      "wilcoxon_p": 0.021484375
+    },
+    "phase3_task32_n_type3a_donors": 13,
+    "phase3_task32_gate_n_ge_30": "FAIL_DUE_TO_ACCESS_RESTRICTIONS (13 verified expression-blind donors, 22 slides / 25 domains; 0 pseudoreplication)",
+    "sha256": {
+      "phase25_summary.json": "b52cb50058cf2f4b9d0068faa25d7dbefda512a739a0b88974d05a88197a81d2",
+      "task25a_unified_conformal.json": "7cd2bad7f632c1aa627f0b7a3d22268f430db8fe93404f099d10dcd48bc9921e",
+      "task25a_unified_conformal_raw.csv": "e7e981fd5006de005bfc1a98f656c7b4c2593f91401115d57f600884cb117cdd",
+      "task25b_null_b499_raw.csv": "86414d80870767eeb2bb8436a4af7f4bddd5decbf67f4b1038146d6925a0378a",
+      "task25b_real_b499.csv": "63eab4de5cf07f235b77d4d2dbc2027a514a49f5f4eef6cd4dbe7ae28e6dc087",
+      "task25b_tfce_cluster_fdr.json": "3f33ef4008cdff934b19f95d4fa78f14f0ec9076c80798eda6975a260f354769",
+      "task31_hibso_calibrate.json": "a081dcc44af3c024d532c1595d7ee725138ff51fe6973eef64b7b45ac055c55b",
+      "task31_isolated_rss.csv": "aca1d796f03e84d16d5577a752381f6041c6c9a939ff6b8ec9a63749d1e6fd49",
+      "task31_pareto_shift.csv": "623c624dda5eab88061f40bb4fa9a08c0b234a770239a5c5b176cbf5279f450d",
+      "task31_sigdots_comparison.csv": "214d4bcbb450f9d50ad8cbfaa36c181dd1ab10fb95724ef61a0dde2491de5ae3",
+      "task31_smooth_null_hallucination.csv": "58870380fc4432e416036b0210744da3a91ed8e7264b2e1f057f429537a3457e",
+      "task32_cohort_provenance.json": "6641b0501d336deabd5d030c2ae52aee47d4d585300dfab085cd06be9e3bf58e",
+      "task32_donor_wilcoxon_holm.csv": "0eafda126eb51586bcca0df5e5fb3e4004f2b44a6be3404c10d0edc37b2e7a1d",
+      "task32_multipath_per_donor.csv": "ee784de96671fde7488b41b506f0817671c93620c994d3021e9a83123172c03d",
+      "task32_multipath_per_slide.csv": "42f71e79f8f1d697e386a4f7927d3f06c33963f75307b14cf388d72e8354e214",
+      "task32_multipath_summary.json": "b4cc8b964fd715430a63fab164cb9f1cb054b75398e16febb9adcaca6e6acd4f",
+      "task32_rao_per_slide.csv": "3e7b89878f9467fe2b61ce5d43dcfccf0d0c775fadbd2a3417c38e5b7578a707"
+    }
   }
 }
